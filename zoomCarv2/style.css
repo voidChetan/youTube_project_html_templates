@@ -1,0 +1,138 @@
+/* Color Theme */
+:root {
+    --primary: #2c3e50;
+    --secondary: #e74c3c;
+    --accent: #3498db;
+    --light: #ecf0f1;
+    --dark: #2c3e50;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+}
+
+.search-box {
+    max-width: 900px;
+    margin: 0 auto;
+    animation: slideUp 0.5s ease-out;
+}
+
+/* Features Section */
+.features i {
+    color: var(--secondary);
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.features .feature-card:hover i {
+    transform: translateY(-10px);
+}
+
+.features .feature-card {
+    padding: 2rem;
+    transition: all 0.3s ease;
+    border-radius: 10px;
+}
+
+.features .feature-card:hover {
+    background: var(--light);
+    transform: translateY(-5px);
+}
+
+/* Car Cards */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Car Details Page */
+.carousel-item img {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* General Styles */
+body {
+    background-color: var(--light);
+}
+
+.navbar {
+    background-color: var(--primary) !important;
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    color: var(--secondary) !important;
+}
+
+.btn-primary {
+    background-color: var(--secondary);
+    border-color: var(--secondary);
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #c0392b;
+    border-color: #c0392b;
+    transform: translateY(-2px);
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Auth Modal */
+.auth-modal {
+    animation: slideUp 0.3s ease-out;
+}
+
+.auth-toggle {
+    cursor: pointer;
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.auth-form {
+    animation: fadeIn 0.3s ease-out;
+}

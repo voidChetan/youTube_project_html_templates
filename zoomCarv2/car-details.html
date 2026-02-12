@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Details - CarRent</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-car-front"></i> CarRent
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="search.html">Search Cars</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="host.html">Host Your Car</a>
+                    </li>
+                </ul>
+                <div class="d-flex" id="authButtons">
+                    <button class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#authModal">Login / Register</button>
+                </div>
+                <div class="d-none" id="userInfo">
+                    <span class="text-light me-3" id="userName"></span>
+                    <button class="btn btn-outline-light" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Car Details Section -->
+    <div class="container py-5">
+        <div class="row">
+            <!-- Car Images -->
+            <div class="col-md-6">
+                <div id="carImages" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="" id="carImage" class="d-block w-100" alt="Car Image">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carImages" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carImages" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Car Info and Booking Form -->
+            <div class="col-md-6">
+                <div class="d-flex align-items-center mb-3">
+                    <h2 id="carTitle" class="mb-0 me-3"></h2>
+                    <span class="badge bg-primary" id="vehicleNo"></span>
+                </div>
+                <p class="lead mb-4" id="carPrice"></p>
+
+                <!-- Car Features -->
+                <div class="mb-4">
+                    <h4>Accessories</h4>
+                    <ul class="list-unstyled" id="accessoriesList">
+                    </ul>
+                </div>
+
+                <!-- Registration Info -->
+                <div class="mb-4">
+                    <p class="text-muted">
+                        <i class="bi bi-calendar"></i> 
+                        Registered on: <span id="registeredDate"></span>
+                    </p>
+                </div>
+
+                <!-- Booking Form -->
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Book This Car</h4>
+                        <form id="bookingForm">
+                            <div class="mb-3">
+                                <label class="form-label">Travel Date</label>
+                                <input type="date" name="travelDate" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Start Time</label>
+                                <input type="time" name="startTime" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">From Location</label>
+                                <select name="fromLocationId" class="form-control" required>
+                                    <option value="">Select pickup location</option>
+                                    <!-- Locations will be populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">To Location</label>
+                                <select name="toLocationId" class="form-control" required>
+                                    <option value="">Select drop location</option>
+                                    <!-- Locations will be populated dynamically -->
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Pickup Address</label>
+                                <textarea name="pickupAddress" class="form-control" rows="2" required placeholder="Enter detailed pickup address"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Alternate Contact Number</label>
+                                <input type="tel" name="alternateContactNo" class="form-control" required placeholder="Enter alternate contact number">
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Book Now - <span id="bookingPrice"></span></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal fade" id="authModal">
+        <div class="modal-dialog">
+            <div class="modal-content auth-modal">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="authModalTitle">Login</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Login Form -->
+                    <form id="loginForm" class="auth-form">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+                        <p class="text-center">
+                            Don't have an account? 
+                            <span class="auth-toggle" onclick="toggleAuthForm('register')">Register here</span>
+                        </p>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="auth-form d-none">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 mb-3">Register</button>
+                        <p class="text-center">
+                            Already have an account? 
+                            <span class="auth-toggle" onclick="toggleAuthForm('login')">Login here</span>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Sample car data (replace with actual data fetching)
+        const carData = {
+            carId: 1,
+            brand: "Toyota",
+            name: "Camry",
+            pricingDescription: "Per Day",
+            pricing: 50,
+            locationId: 1,
+            registeredOn: "2025-04-17T17:58:16.938Z",
+            imageUrl: "https://via.placeholder.com/600x400",
+            vehicleNo: "ABC123",
+            ownerUserId: 1,
+            ZoomCarAccessoriess: [
+                {
+                    accessoriesId: 1,
+                    accessoriesTitle: "Air Conditioning",
+                    showOnWebsite: true,
+                    carId: 1
+                },
+                {
+                    accessoriesId: 2,
+                    accessoriesTitle: "Bluetooth",
+                    showOnWebsite: true,
+                    carId: 1
+                }
+            ]
+        };
+
+        // Populate car details
+        document.getElementById('carTitle').textContent = `${carData.brand} ${carData.name}`;
+        document.getElementById('carPrice').textContent = `$${carData.pricing} ${carData.pricingDescription}`;
+        document.getElementById('vehicleNo').textContent = carData.vehicleNo;
+        document.getElementById('carImage').src = carData.imageUrl;
+        document.getElementById('registeredDate').textContent = new Date(carData.registeredOn).toLocaleDateString();
+        document.getElementById('bookingPrice').textContent = `$${carData.pricing} ${carData.pricingDescription}`;
+
+        // Populate accessories
+        const accessoriesList = document.getElementById('accessoriesList');
+        carData.ZoomCarAccessoriess.forEach(accessory => {
+            if (accessory.showOnWebsite) {
+                const li = document.createElement('li');
+                li.innerHTML = `✓ ${accessory.accessoriesTitle}`;
+                accessoriesList.appendChild(li);
+            }
+        });
+
+        // Handle booking form submission
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const bookingData = {
+                customerId: 0, // Will be set from logged in user
+                carId: carData.carId,
+                fromLocationId: parseInt(formData.get('fromLocationId')),
+                toLocationId: parseInt(formData.get('toLocationId')),
+                travelDate: formData.get('travelDate'),
+                startTime: formData.get('startTime'),
+                pickupAddress: formData.get('pickupAddress'),
+                alternateContactNo: formData.get('alternateContactNo'),
+                isComplete: false
+            };
+            console.log('Booking Data:', bookingData);
+            // Add your booking API call here
+        });
+    </script>
+</body>
+</html>

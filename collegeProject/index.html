@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova - College Project Competition</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa fa-rocket"></i> TechNova
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="competitions.html">Competitions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="winners.html">Past Winners</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                </ul>
+                <div class="d-flex auth-buttons">
+                    <a href="login.html" class="btn btn-outline-light me-2">
+                        <i class="fa fa-sign-in"></i> Login
+                    </a>
+                    <a href="register.html" class="btn btn-light">
+                        <i class="fa fa-user-plus"></i> Register
+                    </a>
+                </div>
+                <div class="d-flex user-profile d-none">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa fa-user-circle"></i> <span id="username">Username</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="dashboard.html"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fa fa-user"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-projects.html"><i class="fa fa-folder-open"></i> My Projects</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fa fa-sign-out"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="row h-100 align-items-center">
+                <div class="col-md-8 hero-text">
+                    <h1 class="display-4 fw-bold text-white mb-4">Showcase Your Innovation</h1>
+                    <p class="lead text-white mb-4">Join the most prestigious inter-college project competition and demonstrate your creative solutions to real-world problems.</p>
+                    <div class="hero-buttons">
+                        <a href="competitions.html" class="btn btn-primary btn-lg me-3">
+                            <i class="fa fa-trophy"></i> Browse Competitions
+                        </a>
+                        <a href="register.html" class="btn btn-outline-light btn-lg">
+                            <i class="fa fa-user-plus"></i> Join Now
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Competitions -->
+    <section class="featured-competitions py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5">
+                <h2 class="fw-bold">Featured Competitions</h2>
+                <p class="text-muted">Participate in our ongoing competitions and showcase your talent</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card competition-card h-100">
+                        <div class="badge bg-danger position-absolute top-0 end-0 m-3">Deadline Soon</div>
+                        <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="AI Innovation Challenge">
+                        <div class="card-body">
+                            <h5 class="card-title">AI Innovation Challenge</h5>
+                            <p class="card-text">Develop AI solutions that address real-world problems in healthcare, education, or sustainability.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary"><i class="fa fa-calendar"></i> Ends: May 30, 2025</span>
+                                <span class="badge bg-success"><i class="fa fa-users"></i> 48 Teams</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="competitions.html" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card competition-card h-100">
+                        <img src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="Web Development Hackathon">
+                        <div class="card-body">
+                            <h5 class="card-title">Web Development Hackathon</h5>
+                            <p class="card-text">Create innovative web applications that solve problems for local businesses or communities.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary"><i class="fa fa-calendar"></i> Ends: June 15, 2025</span>
+                                <span class="badge bg-success"><i class="fa fa-users"></i> 36 Teams</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="competitions.html" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card competition-card h-100">
+                        <div class="badge bg-warning position-absolute top-0 end-0 m-3">New</div>
+                        <img src="https://images.pexels.com/photos/2599244/pexels-photo-2599244.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="card-img-top" alt="IoT Solutions Competition">
+                        <div class="card-body">
+                            <h5 class="card-title">IoT Solutions Competition</h5>
+                            <p class="card-text">Build Internet of Things solutions that improve efficiency, safety, or quality of life.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="badge bg-primary"><i class="fa fa-calendar"></i> Ends: July 10, 2025</span>
+                                <span class="badge bg-success"><i class="fa fa-users"></i> 22 Teams</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="competitions.html" class="btn btn-outline-primary w-100">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="competitions.html" class="btn btn-primary btn-lg">
+                    <i class="fa fa-list"></i> View All Competitions
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works py-5 bg-light">
+        <div class="container">
+            <div class="section-heading text-center mb-5">
+                <h2 class="fw-bold">How It Works</h2>
+                <p class="text-muted">Follow these simple steps to participate in our competitions</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="step-icon mb-3">
+                                <i class="fa fa-user-plus fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">1. Register</h5>
+                            <p class="card-text">Create an account and complete your profile with your college information.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="step-icon mb-3">
+                                <i class="fa fa-trophy fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">2. Join Competition</h5>
+                            <p class="card-text">Browse available competitions and register for those that match your interests.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="step-icon mb-3">
+                                <i class="fa fa-upload fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">3. Submit Project</h5>
+                            <p class="card-text">Work on your project and submit it before the deadline with all required materials.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <div class="step-icon mb-3">
+                                <i class="fa fa-medal fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">4. Win Prizes</h5>
+                            <p class="card-text">Get your projects evaluated by experts and win recognition and exciting prizes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Past Winners -->
+    <section class="past-winners py-5">
+        <div class="container">
+            <div class="section-heading text-center mb-5">
+                <h2 class="fw-bold">Past Winners</h2>
+                <p class="text-muted">Check out our previous competition winners and their amazing projects</p>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card winner-card h-100">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://images.pexels.com/photos/3153198/pexels-photo-3153198.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid rounded-start h-100 object-fit-cover" alt="Project Image">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">Smart Health Monitoring System</h5>
+                                    <p class="card-text">An IoT-based health monitoring system that helps track vital signs and sends alerts to caregivers.</p>
+                                    <div class="mb-2">
+                                        <span class="badge bg-info">IoT</span>
+                                        <span class="badge bg-info">Healthcare</span>
+                                        <span class="badge bg-info">Embedded Systems</span>
+                                    </div>
+                                    <p class="card-text">
+                                        <small class="text-muted">By Team Innovators from Stanford University</small>
+                                    </p>
+                                    <span class="badge bg-warning text-dark">1st Place - Winter 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card winner-card h-100">
+                        <div class="row g-0">
+                            <div class="col-md-4">
+                                <img src="https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="img-fluid rounded-start h-100 object-fit-cover" alt="Project Image">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title">EcoTrack - Environmental Monitoring</h5>
+                                    <p class="card-text">A comprehensive solution for tracking and analyzing environmental data to promote sustainability.</p>
+                                    <div class="mb-2">
+                                        <span class="badge bg-info">Environmental</span>
+                                        <span class="badge bg-info">Data Science</span>
+                                        <span class="badge bg-info">Mobile App</span>
+                                    </div>
+                                    <p class="card-text">
+                                        <small class="text-muted">By Team GreenTech from MIT</small>
+                                    </p>
+                                    <span class="badge bg-warning text-dark">1st Place - Summer 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="winners.html" class="btn btn-outline-primary btn-lg">
+                    <i class="fa fa-trophy"></i> View All Winners
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials py-5 bg-light">
+        <div class="container">
+            <div class="section-heading text-center mb-5">
+                <h2 class="fw-bold">What Participants Say</h2>
+                <p class="text-muted">Hear from our past participants about their experience</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body">
+                            <div class="testimonial-quote mb-3">
+                                <i class="fa fa-quote-left fa-2x text-primary opacity-50"></i>
+                            </div>
+                            <p class="card-text">Participating in TechNova's AI competition was a game-changer for me. The feedback from industry experts helped me refine my skills and opened doors to amazing opportunities.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://images.pexels.com/photos/1462630/pexels-photo-1462630.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="rounded-circle me-3" width="50" height="50" alt="Testimonial">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Michael Johnson</h6>
+                                    <small class="text-muted">Computer Science, Stanford</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body">
+                            <div class="testimonial-quote mb-3">
+                                <i class="fa fa-quote-left fa-2x text-primary opacity-50"></i>
+                            </div>
+                            <p class="card-text">The competition platform was easy to use and the organizers were incredibly supportive throughout the process. I learned so much from collaborating with my teammates on our project.</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="rounded-circle me-3" width="50" height="50" alt="Testimonial">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Sarah Williams</h6>
+                                    <small class="text-muted">Electrical Engineering, MIT</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card testimonial-card h-100">
+                        <div class="card-body">
+                            <div class="testimonial-quote mb-3">
+                                <i class="fa fa-quote-left fa-2x text-primary opacity-50"></i>
+                            </div>
+                            <p class="card-text">Winning the Web Development Hackathon gave our team incredible exposure. We've since turned our project into a startup and secured funding thanks to the connections we made!</p>
+                            <div class="d-flex align-items-center mt-4">
+                                <img src="https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" class="rounded-circle me-3" width="50" height="50" alt="Testimonial">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">David Chen</h6>
+                                    <small class="text-muted">Computer Engineering, Berkeley</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="cta-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h2 class="text-white fw-bold mb-3">Ready to Showcase Your Innovation?</h2>
+                    <p class="text-white-50 mb-0">Join thousands of students from top colleges and universities. Register today and start your journey toward recognition and success.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="register.html" class="btn btn-light btn-lg">
+                        <i class="fa fa-rocket"></i> Get Started Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-4"><i class="fa fa-rocket"></i> TechNova</h5>
+                    <p class="text-white-50">TechNova is the premier platform for college project competitions, connecting talented students with industry experts and opportunities.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fa fa-facebook-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-twitter-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-linkedin-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="text-white mb-4">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="mb-2"><a href="competitions.html" class="text-white-50">Competitions</a></li>
+                        <li class="mb-2"><a href="winners.html" class="text-white-50">Winners</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white-50">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="text-white mb-4">For Participants</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="register.html" class="text-white-50">Register</a></li>
+                        <li class="mb-2"><a href="login.html" class="text-white-50">Login</a></li>
+                        <li class="mb-2"><a href="submit-project.html" class="text-white-50">Submit Project</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white-50">FAQs</a></li>
+                        <li class="mb-2"><a href="rules.html" class="text-white-50">Rules</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h6 class="text-white mb-4">Contact Us</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2 text-white-50"><i class="fa fa-map-marker me-2"></i> 123 University Ave, Silicon Valley, CA 94123</li>
+                        <li class="mb-2"><a href="mailto:info@technova.edu" class="text-white-50"><i class="fa fa-envelope me-2"></i> info@technova.edu</a></li>
+                        <li class="mb-2"><a href="tel:+1234567890" class="text-white-50"><i class="fa fa-phone me-2"></i> (123) 456-7890</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4 border-secondary">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-white-50 mb-0">© 2025 TechNova. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="privacy.html" class="text-white-50">Privacy Policy</a></li>
+                        <li class="list-inline-item ms-3"><a href="terms.html" class="text-white-50">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

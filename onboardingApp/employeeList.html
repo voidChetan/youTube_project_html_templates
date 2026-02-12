@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpPortal - Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <div class="sidebar-header">
+                <div class="app-logo">
+                    <i class="bi bi-buildings"></i>
+                    <span>EmpPortal</span>
+                </div>
+                <button type="button" id="sidebarCollapseBtn" class="d-lg-none">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user-info">
+                <div class="user-image">
+                    <img id="userImage" src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="User Avatar" class="rounded-circle">
+                </div>
+                <div class="user-details">
+                    <h6 id="userName">John Doe</h6>
+                    <span id="userRole">Employee</span>
+                </div>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="#"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="#profileSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                        <i class="bi bi-person-lines-fill me-2"></i> My Profile
+                    </a>
+                    <ul class="collapse list-unstyled" id="profileSubmenu">
+                        <li><a href="#"><i class="bi bi-person me-2"></i> View Profile</a></li>
+                        <li><a href="#"><i class="bi bi-pencil-square me-2"></i> Edit Profile</a></li>
+                        <li><a href="#"><i class="bi bi-file-earmark me-2"></i> Upload Documents</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-calendar-check me-2"></i> Onboarding Tasks</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-file-earmark-text me-2"></i> Documents</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-people me-2"></i> Team</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-question-circle me-2"></i> Help & Support</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="btn btn-outline-light logout-btn">
+                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                </a>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Top Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white top-navbar">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    
+                    <div class="page-title d-none d-sm-block">
+                        <h5 class="mb-0">Dashboard</h5>
+                    </div>
+                    
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bell position-relative">
+                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        3
+                                    </span>
+                                </i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notifications-dropdown">
+                                <div class="notifications-header d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">Notifications</h6>
+                                    <a href="#" class="text-muted small">Mark all as read</a>
+                                </div>
+                                <div class="notifications-body">
+                                    <a href="#" class="dropdown-item notification-item unread">
+                                        <div class="notification-icon bg-primary-light">
+                                            <i class="bi bi-file-earmark-text text-primary"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Please complete your profile details</p>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-item notification-item unread">
+                                        <div class="notification-icon bg-success-light">
+                                            <i class="bi bi-calendar-check text-success"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Orientation session scheduled</p>
+                                            <small class="text-muted">Yesterday</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-item notification-item">
+                                        <div class="notification-icon bg-info-light">
+                                            <i class="bi bi-envelope text-info"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Welcome to EmpPortal</p>
+                                            <small class="text-muted">3 days ago</small>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="notifications-footer">
+                                    <a href="#" class="text-center d-block">View all notifications</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link user-dropdown d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500" alt="User" class="rounded-circle me-2">
+                                <span class="d-none d-sm-inline-block">John Doe <i class="bi bi-chevron-down small ms-1"></i></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="login.html"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+           <div class="container-fluid py-4">
+                <!-- Header with Search and Add Button -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div class="d-flex align-items-center">
+                        <div class="search-box me-3">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white border-end-0">
+                                    <i class="bi bi-search"></i>
+                                </span>
+                                <input type="text" class="form-control border-start-0" placeholder="Search employees...">
+                            </div>
+                        </div>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                <i class="bi bi-funnel me-1"></i> Filter
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Department</a></li>
+                                <li><a class="dropdown-item" href="#">Designation</a></li>
+                                <li><a class="dropdown-item" href="#">Location</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <a href="employee-form.html" class="btn btn-primary">
+                        <i class="bi bi-plus-lg me-1"></i> Add Employee
+                    </a>
+                </div>
+
+                <!-- Employee Cards -->
+                <div class="row g-4">
+                    <!-- Employee Card 1 -->
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="employee-card">
+                            <div class="employee-card-header">
+                                <div class="employee-image">
+                                    <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg" alt="Employee">
+                                </div>
+                                <div class="employee-status active">Active</div>
+                            </div>
+                            <div class="employee-card-body">
+                                <h5 class="employee-name">John Doe</h5>
+                                <p class="employee-designation">Software Engineer</p>
+                                <div class="employee-info">
+                                    <div class="info-item">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>john.doe@example.com</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-telephone"></i>
+                                        <span>+1 234 567 890</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>New York, USA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="employee-card-footer">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 2 -->
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="employee-card">
+                            <div class="employee-card-header">
+                                <div class="employee-image">
+                                    <img src="https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg" alt="Employee">
+                                </div>
+                                <div class="employee-status active">Active</div>
+                            </div>
+                            <div class="employee-card-body">
+                                <h5 class="employee-name">Jane Smith</h5>
+                                <p class="employee-designation">UI/UX Designer</p>
+                                <div class="employee-info">
+                                    <div class="info-item">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>jane.smith@example.com</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-telephone"></i>
+                                        <span>+1 234 567 891</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>San Francisco, USA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="employee-card-footer">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 3 -->
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="employee-card">
+                            <div class="employee-card-header">
+                                <div class="employee-image">
+                                    <img src="https://images.pexels.com/photos/1181695/pexels-photo-1181695.jpeg" alt="Employee">
+                                </div>
+                                <div class="employee-status active">Active</div>
+                            </div>
+                            <div class="employee-card-body">
+                                <h5 class="employee-name">Mike Johnson</h5>
+                                <p class="employee-designation">Product Manager</p>
+                                <div class="employee-info">
+                                    <div class="info-item">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>mike.j@example.com</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-telephone"></i>
+                                        <span>+1 234 567 892</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>Seattle, USA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="employee-card-footer">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Card 4 -->
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+                        <div class="employee-card">
+                            <div class="employee-card-header">
+                                <div class="employee-image">
+                                    <img src="https://images.pexels.com/photos/1181694/pexels-photo-1181694.jpeg" alt="Employee">
+                                </div>
+                                <div class="employee-status inactive">Inactive</div>
+                            </div>
+                            <div class="employee-card-body">
+                                <h5 class="employee-name">Sarah Wilson</h5>
+                                <p class="employee-designation">HR Manager</p>
+                                <div class="employee-info">
+                                    <div class="info-item">
+                                        <i class="bi bi-envelope"></i>
+                                        <span>sarah.w@example.com</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-telephone"></i>
+                                        <span>+1 234 567 893</span>
+                                    </div>
+                                    <div class="info-item">
+                                        <i class="bi bi-geo-alt"></i>
+                                        <span>Chicago, USA</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="employee-card-footer">
+                                <button class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pagination -->
+                <nav class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1">Previous</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+
+            <!-- Footer -->
+            <footer class="footer mt-auto py-3 bg-light">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span class="text-muted">© 2025 EmpPortal. All rights reserved.</span>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <a href="#" class="text-muted me-3">Privacy Policy</a>
+                            <a href="#" class="text-muted">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+</html>

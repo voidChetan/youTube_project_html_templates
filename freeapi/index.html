@@ -65,8 +65,83 @@
         .test-btn {
             min-width: 100px;
         }
+        /* WhatsApp join modal styles */
+        .whatsapp-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 1rem;
+        }
+
+        .whatsapp-modal-overlay.show {
+            display: flex;
+        }
+
+        .whatsapp-modal {
+            background: #fff;
+            border-radius: 12px;
+            max-width: 420px;
+            width: 100%;
+            padding: 1.15rem 1rem;
+            box-shadow: 0 10px 30px rgba(2, 6, 23, 0.2);
+            text-align: center;
+            position: relative;
+            font-family: inherit;
+            animation: wp-pop .22s ease-out;
+        }
+
+        @keyframes wp-pop {
+            from { transform: translateY(8px) scale(.98); opacity: 0 }
+            to { transform: translateY(0) scale(1); opacity: 1 }
+        }
+
+        .whatsapp-modal h3 { margin: 0 0 .25rem; }
+        .whatsapp-modal p { margin: 0 0 .6rem; color: #445; font-size: .95rem }
+
+        .whatsapp-join-btn {
+            background: #25D366;
+            color: #fff;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            border: none;
+        }
+
+        .whatsapp-modal .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .whatsapp-modal-footer { margin-top: .6rem; display:flex; align-items:center; justify-content:center; gap:.5rem }
+        .whatsapp-modal-footer label { font-size: .87rem; color: #555 }
     </style>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6384703185708647"
+     crossorigin="anonymous"></script>
 </head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Y9JS8KS2YP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-Y9JS8KS2YP');
+</script>
 
 <body>
     <!-- Navbar -->
@@ -78,9 +153,13 @@
                     <span>FreeProjectAPI</span>
                 </a>
                 <div class="nav-links">
-                    <a href="api.html" class="nav-link">Project APIs</a>
-                    <a href="#docs" class="nav-link">Docs</a>
-                    <button class="btn">Get Started</button>
+                    <a href="api.html" class="nav-link">Explore Project APIs</a>
+                   
+                    <button class="btn">
+                         <a style="color: white;" href="https://chat.whatsapp.com/GeKPX8mMaJpGvlxewqjfwz" target="_blank" class="nav-link">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone-call-icon lucide-phone-call"><path d="M13 2a9 9 0 0 1 9 9"/><path d="M13 6a5 5 0 0 1 5 5"/><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+                            Connect With Me</a>
+                         </button>
                 </div>
             </div>
         </div>
@@ -106,8 +185,9 @@
                     <input type="text" placeholder="Search APIs..." id="searchInput">
                 </div>
                 <button class="btn">
-                    <i data-lucide="zap" style="width: 1.25rem; height: 1.25rem; margin-right: 0.5rem;"></i>
-                    Try it Now
+                    <a href="api.html" style="color: white;">  <i data-lucide="zap" style="width: 1.25rem; height: 1.25rem; margin-right: 0.5rem;"></i>
+                    Try it Now</a>
+                   
                 </button>
             </div>
         </div>
@@ -289,6 +369,18 @@
         </div>
     </footer>
 
+    <!-- WhatsApp join modal -->
+    <div id="whatsappModalOverlay" class="whatsapp-modal-overlay" aria-hidden="true">
+        <div class="whatsapp-modal" role="dialog" aria-modal="true" aria-labelledby="whatsappTitle">
+            <button id="whatsappCloseBtn" class="close-btn" aria-label="Close popup">&times;</button>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" style="width:56px;height:56px;margin:0 auto .5rem;display:block;opacity:.95">
+            <h3 id="whatsappTitle">Connect With Me !</h3>
+            <p>Ask your Questions, Doubts and Get updates of new APIs and tips directly on WhatsApp. Click below to join the channel.</p>
+            <a id="whatsappJoinBtn" class="whatsapp-join-btn" href="https://chat.whatsapp.com/GeKPX8mMaJpGvlxewqjfwz" target="_blank" rel="noopener noreferrer">Join Channel</a>
+            <div class="whatsapp-modal-footer"></div>
+        </div>
+    </div>
+
     <script>
         // Initialize Lucide icons
         lucide.createIcons();
@@ -378,6 +470,36 @@
         renderAPIs();
     </script>
     <script>
+        // WhatsApp join modal behavior — show on every page load (no persistence)
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const overlay = document.getElementById('whatsappModalOverlay');
+                const closeBtn = document.getElementById('whatsappCloseBtn');
+                const joinBtn = document.getElementById('whatsappJoinBtn');
+
+                if (!overlay || !closeBtn || !joinBtn) return;
+
+                // Always show the modal on each load
+                setTimeout(() => overlay.classList.add('show'), 700);
+
+                closeBtn.addEventListener('click', () => {
+                    overlay.classList.remove('show');
+                });
+
+                // Clicking join closes the modal and lets the link open in a new tab
+                joinBtn.addEventListener('click', () => {
+                    overlay.classList.remove('show');
+                });
+
+                // Close when clicking outside the modal content
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) overlay.classList.remove('show');
+                });
+            } catch (err) {
+                console.warn('WhatsApp modal init error', err);
+            }
+        });
+
         async function testEndpoint() {
             const responseContainer = document.getElementById('responseContainer'); 
 

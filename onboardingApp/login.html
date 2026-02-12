@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpPortal - Login</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row vh-100">
+            <!-- Left side - Image -->
+            <div class="col-lg-7 d-none d-lg-block p-0 position-relative splash-image">
+                <div class="overlay d-flex flex-column justify-content-center text-white p-5">
+                    <h1 class="display-4 fw-bold mb-4">Welcome to EmpPortal</h1>
+                    <p class="lead mb-4">Streamlining the employee onboarding experience</p>
+                    <div class="features mt-5">
+                        <div class="feature-item mb-4">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <span>Efficient onboarding process</span>
+                        </div>
+                        <div class="feature-item mb-4">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <span>Seamless document management</span>
+                        </div>
+                        <div class="feature-item mb-4">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            <span>Intuitive employee profiles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right side - Login Form -->
+            <div class="col-lg-5 col-md-12 d-flex align-items-center justify-content-center">
+                <div class="login-container p-4 p-md-5">
+                    <div class="text-center mb-4 d-lg-none">
+                        <h2 class="text-primary fw-bold">EmpPortal</h2>
+                        <p class="text-muted">Employee Management System</p>
+                    </div>
+                    
+                    <div class="mb-4 text-center">
+                        <i class="bi bi-buildings company-icon"></i>
+                    </div>
+                    
+                    <h3 class="mb-4 fw-bold text-center">Sign In</h3>
+                    
+                    <div class="login-options mb-4">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="form-check login-option-item active">
+                                    <input class="form-check-input" type="radio" name="userType" id="employeeRadio" checked>
+                                    <label class="form-check-label w-100 py-2" for="employeeRadio">
+                                        <i class="bi bi-person me-2"></i>Employee
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="form-check login-option-item">
+                                    <input class="form-check-input" type="radio" name="userType" id="hrRadio">
+                                    <label class="form-check-label w-100 py-2" for="hrRadio">
+                                        <i class="bi bi-people me-2"></i>HR Admin
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form id="loginForm" action="dashboard.html">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between">
+                                <label for="password" class="form-label">Password</label>
+                                <a href="#" class="text-decoration-none small forgot-link">Forgot Password?</a>
+                            </div>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 py-2 mb-3">Sign In</button>
+                        
+                        <div class="text-center">
+                            <span class="text-muted small">New employee? </span>
+                            <a href="#" class="text-decoration-none small">Contact HR for access</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/login.js"></script>
+</body>
+</html>

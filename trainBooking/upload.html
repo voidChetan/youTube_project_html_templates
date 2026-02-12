@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>File Upload UI</title>
+  <style>
+    .file-upload-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input[type="text"] {
+      width: 300px;
+      padding: 8px;
+    }
+    input[type="file"] {
+      display: none;
+    }
+    button {
+      padding: 8px 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="file-upload-container">
+    <input type="text" id="filename" placeholder="Choose file..." readonly>
+    <button onclick="document.getElementById('fileInput').click()">Browse</button>
+    <input type="file" id="fileInput" onchange="updateFileName()">
+  </div>
+
+  <script>
+    function updateFileName() {
+      const fileInput = document.getElementById('fileInput');
+      const filenameField = document.getElementById('filename');
+      if (fileInput.files.length > 0) {
+        filenameField.value = fileInput.files[0].name;
+      }
+    }
+  </script>
+
+</body>
+</html>

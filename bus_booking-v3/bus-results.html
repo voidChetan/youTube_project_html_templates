@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Buses - BusBooker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary-custom">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-bus-front-fill"></i> BusBooker
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register-travels.html">Register as Operator</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Summary Bar -->
+    <div class="search-summary-bar">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <span class="search-info">
+                            <i class="bi bi-geo-alt-fill"></i>
+                            <strong id="fromCity">Mumbai</strong>
+                        </span>
+                        <span class="text-white"><i class="bi bi-arrow-right"></i></span>
+                        <span class="search-info">
+                            <i class="bi bi-geo-fill"></i>
+                            <strong id="toCity">Pune</strong>
+                        </span>
+                        <span class="text-white">|</span>
+                        <span class="search-info">
+                            <i class="bi bi-calendar-event"></i>
+                            <strong id="journeyDate">25 Dec 2024</strong>
+                        </span>
+                    </div>
+                </div>
+                <div class="col-md-4 text-md-end mt-2 mt-md-0">
+                    <a href="index.html" class="btn btn-light btn-sm">
+                        <i class="bi bi-pencil"></i> Modify Search
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row">
+            <!-- Filters Sidebar -->
+            <div class="col-lg-3">
+                <div class="filters-card">
+                    <h5 class="mb-3">
+                        <i class="bi bi-funnel"></i> Filters
+                    </h5>
+
+                    <div class="filter-section">
+                        <h6>Bus Type</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="ac">
+                            <label class="form-check-label" for="ac">AC</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="nonac">
+                            <label class="form-check-label" for="nonac">Non-AC</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sleeper">
+                            <label class="form-check-label" for="sleeper">Sleeper</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="seater">
+                            <label class="form-check-label" for="seater">Seater</label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="filter-section">
+                        <h6>Departure Time</h6>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="morning">
+                            <label class="form-check-label" for="morning">
+                                Morning (6AM - 12PM)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="afternoon">
+                            <label class="form-check-label" for="afternoon">
+                                Afternoon (12PM - 6PM)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="evening">
+                            <label class="form-check-label" for="evening">
+                                Evening (6PM - 12AM)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="night">
+                            <label class="form-check-label" for="night">
+                                Night (12AM - 6AM)
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bus Results -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><span id="busCount">12</span> Buses Found</h5>
+                    <select class="form-select w-auto" id="sortBy">
+                        <option value="departure">Departure Time</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="rating">Ratings</option>
+                    </select>
+                </div>
+
+                <div id="busResults">
+                    <!-- Bus Card 1 -->
+                    <div class="bus-card animate-fade-in">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3">
+                                <h5 class="mb-1">Royal Travels</h5>
+                                <p class="text-muted mb-0 small">AC Sleeper (2+1)</p>
+                                <div class="rating">
+                                    <i class="bi bi-star-fill text-warning"></i> 4.5
+                                    <span class="text-muted small">(245 reviews)</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h4 class="mb-0">08:30 AM</h4>
+                                        <p class="text-muted small mb-0">Mumbai</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <p class="text-muted small mb-0">4h 30m</p>
+                                        <div class="journey-line">
+                                            <div class="journey-dot"></div>
+                                            <div class="journey-bar"></div>
+                                            <div class="journey-dot"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="mb-0">01:00 PM</h4>
+                                        <p class="text-muted small mb-0">Pune</p>
+                                    </div>
+                                </div>
+                                <div class="bus-features mt-3">
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-wifi"></i> WiFi
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-power"></i> Charging
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-cup-hot"></i> Water
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
+                                <div class="price-section">
+                                    <div class="price mb-2">₹850</div>
+                                    <p class="text-success small mb-2">
+                                        <i class="bi bi-check-circle-fill"></i> 18 Seats Available
+                                    </p>
+                                    <button class="btn btn-primary-custom w-100" onclick="selectBus('1')">
+                                        Select Seats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bus Card 2 -->
+                    <div class="bus-card animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3">
+                                <h5 class="mb-1">Express Roadways</h5>
+                                <p class="text-muted mb-0 small">AC Seater (2+2)</p>
+                                <div class="rating">
+                                    <i class="bi bi-star-fill text-warning"></i> 4.2
+                                    <span class="text-muted small">(189 reviews)</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h4 class="mb-0">10:00 AM</h4>
+                                        <p class="text-muted small mb-0">Mumbai</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <p class="text-muted small mb-0">4h 15m</p>
+                                        <div class="journey-line">
+                                            <div class="journey-dot"></div>
+                                            <div class="journey-bar"></div>
+                                            <div class="journey-dot"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="mb-0">02:15 PM</h4>
+                                        <p class="text-muted small mb-0">Pune</p>
+                                    </div>
+                                </div>
+                                <div class="bus-features mt-3">
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-wifi"></i> WiFi
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-display"></i> TV
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-snow"></i> AC
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
+                                <div class="price-section">
+                                    <div class="price mb-2">₹750</div>
+                                    <p class="text-success small mb-2">
+                                        <i class="bi bi-check-circle-fill"></i> 22 Seats Available
+                                    </p>
+                                    <button class="btn btn-primary-custom w-100" onclick="selectBus('2')">
+                                        Select Seats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bus Card 3 -->
+                    <div class="bus-card animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3">
+                                <h5 class="mb-1">Super Deluxe Travels</h5>
+                                <p class="text-muted mb-0 small">Volvo AC Sleeper</p>
+                                <div class="rating">
+                                    <i class="bi bi-star-fill text-warning"></i> 4.8
+                                    <span class="text-muted small">(312 reviews)</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h4 class="mb-0">11:30 PM</h4>
+                                        <p class="text-muted small mb-0">Mumbai</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <p class="text-muted small mb-0">4h 00m</p>
+                                        <div class="journey-line">
+                                            <div class="journey-dot"></div>
+                                            <div class="journey-bar"></div>
+                                            <div class="journey-dot"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="mb-0">03:30 AM</h4>
+                                        <p class="text-muted small mb-0">Pune</p>
+                                    </div>
+                                </div>
+                                <div class="bus-features mt-3">
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-wifi"></i> WiFi
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-power"></i> Charging
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-shield-check"></i> Safe
+                                    </span>
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-cup-hot"></i> Snacks
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
+                                <div class="price-section">
+                                    <div class="price mb-2">₹1,200</div>
+                                    <p class="text-success small mb-2">
+                                        <i class="bi bi-check-circle-fill"></i> 12 Seats Available
+                                    </p>
+                                    <button class="btn btn-primary-custom w-100" onclick="selectBus('3')">
+                                        Select Seats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bus Card 4 -->
+                    <div class="bus-card animate-fade-in" style="animation-delay: 0.3s;">
+                        <div class="row align-items-center">
+                            <div class="col-lg-3">
+                                <h5 class="mb-1">City Express</h5>
+                                <p class="text-muted mb-0 small">Non-AC Seater</p>
+                                <div class="rating">
+                                    <i class="bi bi-star-fill text-warning"></i> 3.9
+                                    <span class="text-muted small">(156 reviews)</span>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <h4 class="mb-0">02:00 PM</h4>
+                                        <p class="text-muted small mb-0">Mumbai</p>
+                                    </div>
+                                    <div class="col-4">
+                                        <p class="text-muted small mb-0">5h 00m</p>
+                                        <div class="journey-line">
+                                            <div class="journey-dot"></div>
+                                            <div class="journey-bar"></div>
+                                            <div class="journey-dot"></div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <h4 class="mb-0">07:00 PM</h4>
+                                        <p class="text-muted small mb-0">Pune</p>
+                                    </div>
+                                </div>
+                                <div class="bus-features mt-3">
+                                    <span class="badge bg-light text-dark">
+                                        <i class="bi bi-cup-hot"></i> Water
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 text-lg-end mt-3 mt-lg-0">
+                                <div class="price-section">
+                                    <div class="price mb-2">₹450</div>
+                                    <p class="text-success small mb-2">
+                                        <i class="bi bi-check-circle-fill"></i> 28 Seats Available
+                                    </p>
+                                    <button class="btn btn-primary-custom w-100" onclick="selectBus('4')">
+                                        Select Seats
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container py-4">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="bi bi-bus-front-fill"></i> BusBooker</h5>
+                    <p class="text-muted">Your trusted partner for bus ticket booking across the nation.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-muted">Home</a></li>
+                        <li><a href="login.html" class="text-muted">Login</a></li>
+                        <li><a href="register-travels.html" class="text-muted">Partner With Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contact</h6>
+                    <p class="text-muted mb-1"><i class="bi bi-envelope"></i> support@busbooker.com</p>
+                    <p class="text-muted"><i class="bi bi-telephone"></i> 1800-123-4567</p>
+                </div>
+            </div>
+            <hr class="text-muted">
+            <div class="text-center text-muted">
+                <small>&copy; 2024 BusBooker. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script  src="./bus-results.js"></script>
+</body>
+</html>

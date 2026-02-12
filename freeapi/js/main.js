@@ -172,10 +172,9 @@ async function testAPI(method, path, index) {
         // Add query parameters
         document.querySelectorAll(`[id^="param-${index}-"]`).forEach(input => {
             if (input.value) {
-                url.searchParams.append(
-                    input.id.replace(`param-${index}-`, ''),
-                    input.value
-                );
+                // Ensure proper query parameter appending without encoding the keys
+                const paramKey = input.id.replace(`param-${index}-`, '');
+                url.searchParams.append(paramKey, input.value);
             }
         });
 
@@ -194,9 +193,9 @@ async function testAPI(method, path, index) {
 
         // Display the generated request URL
         const requestDetails = `
-            <h6>Request URL:</h6>
-            <pre>${url.toString()}</pre>
-            <h6>Request Body:</h6>
+            <span>Request URL:</span>
+            <span>${url.toString()}</span>
+            <span>Request Body:</span>
             <pre>${requestBody ? JSON.stringify(requestBody, null, 2) : 'N/A'}</pre>
         `;
 
@@ -214,3 +213,4 @@ async function testAPI(method, path, index) {
         responseElement.innerHTML = `Error: ${error.message}`;
     }
 }
+

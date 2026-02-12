@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Subscription Plans</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav py-3">
+    <div class="container d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <a class="site-brand fs-4" href="index.html">Park<span>Space</span></a>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="nav-link-custom" href="index.html">Home</a>
+        <a class="nav-link-custom" href="search-spaces.html">Find Parking</a>
+        <a class="nav-link-custom active" href="subscription-plans.html">Plans</a>
+        <a class="nav-link-custom" href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <section class="text-center mb-4 animated-fade-up">
+      <h1 class="section-title mb-2">Choose Your Plan</h1>
+      <p class="section-subtitle mx-auto">Free users can see limited parking detail inquiries. Upgrade for broader city + area discovery.</p>
+    </section>
+
+    <section class="row g-3 mb-5">
+      <div class="col-md-4">
+        <div class="pricing-card animated-pop delay-1">
+          <h5>Free</h5>
+          <div class="price-value">INR 0</div>
+          <div class="text-secondary mb-3">30 days</div>
+          <ul class="text-secondary">
+            <li>Up to 2 parking detail views</li>
+            <li>City and area search</li>
+            <li>Basic listing visibility</li>
+          </ul>
+          <button class="btn btn-outline-primary w-100">Current Plan</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card featured animated-pop delay-2">
+          <div class="badge badge-soft-primary mb-2">Most Popular</div>
+          <h5>Basic</h5>
+          <div class="price-value">INR 199</div>
+          <div class="text-secondary mb-3">30 days</div>
+          <ul class="text-secondary">
+            <li>Up to 20 parking detail views</li>
+            <li>Priority listing discovery</li>
+            <li>Better booking conversion</li>
+          </ul>
+          <button class="btn btn-primary w-100">Choose Basic</button>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="pricing-card animated-pop delay-3">
+          <h5>Premium</h5>
+          <div class="price-value">INR 399</div>
+          <div class="text-secondary mb-3">30 days</div>
+          <ul class="text-secondary">
+            <li>Up to 100 parking detail views</li>
+            <li>Best for power users</li>
+            <li>Maximum lead visibility</li>
+          </ul>
+          <button class="btn btn-outline-primary w-100">Choose Premium</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="table-like bg-white mb-4">
+      <div class="row fw-semibold bg-light">
+        <div class="col-4 cell">Feature</div>
+        <div class="col-2 cell">Free</div>
+        <div class="col-3 cell">Basic</div>
+        <div class="col-3 cell">Premium</div>
+      </div>
+      <div class="row"><div class="col-4 cell">Plan Price</div><div class="col-2 cell">0</div><div class="col-3 cell">199</div><div class="col-3 cell">399</div></div>
+      <div class="row"><div class="col-4 cell">Duration (days)</div><div class="col-2 cell">30</div><div class="col-3 cell">30</div><div class="col-3 cell">30</div></div>
+      <div class="row"><div class="col-4 cell">Max Parking Views</div><div class="col-2 cell">2</div><div class="col-3 cell">20</div><div class="col-3 cell">100</div></div>
+    </section>
+  </main>
+
+  <footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <div>Subscription templates mapped to your API plans</div>
+      <a href="customer-dashboard.html">Back to Customer Dashboard</a>
+    </div>
+  </footer>
+</body>
+</html>

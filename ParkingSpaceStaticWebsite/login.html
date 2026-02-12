@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login | ParkSpace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav py-3">
+    <div class="container d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <a class="site-brand fs-4" href="index.html">Park<span>Space</span></a>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="nav-link-custom" href="index.html">Home</a>
+        <a class="nav-link-custom" href="register-user.html">Register</a>
+        <a class="nav-link-custom active" href="login.html">Login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5">
+        <section class="hero p-4 h-100 animated-fade-up">
+          <span class="hero-pill">Access your account</span>
+          <h2 class="fw-bold mb-3">Customer and Owner login</h2>
+          <p>Login to search and book spaces, manage vehicles, post parking slots, and track subscriptions.</p>
+          <ul>
+            <li>Customer: search + view + subscribe + book</li>
+            <li>Owner: create listing + manage bookings</li>
+          </ul>
+        </section>
+      </div>
+      <div class="col-lg-7">
+        <section class="form-card animated-pop delay-1">
+          <h3 class="mb-3">Sign In</h3>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control custom-input" placeholder="name@email.com" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control custom-input" placeholder="********" />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Role</label>
+              <select class="form-select custom-select">
+                <option>Customer</option>
+                <option>Owner</option>
+                <option>Admin</option>
+              </select>
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <button class="btn btn-primary w-100">Login</button>
+            </div>
+          </div>
+          <div class="small mt-3 text-secondary">No account? <a href="register-user.html">Create one</a></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <div>Secure access templates for ParkSpace</div>
+      <a href="register-user.html">Go to Registration</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,55 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bookings | ParkSpace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="assets/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <nav class="site-nav py-3">
+    <div class="container d-flex flex-wrap gap-3 align-items-center justify-content-between">
+      <a class="site-brand fs-4" href="index.html">Park<span>Space</span></a>
+      <div class="d-flex flex-wrap gap-3">
+        <a class="nav-link-custom" href="customer-dashboard.html">Customer</a>
+        <a class="nav-link-custom" href="owner-dashboard.html">Owner</a>
+        <a class="nav-link-custom active" href="bookings.html">Bookings</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-md-5">
+    <section class="mb-4">
+      <h2 class="section-title">Booking Management</h2>
+      <p class="section-subtitle">Single static page showing both customer and owner booking views for Angular split later.</p>
+    </section>
+
+    <section class="data-card p-3 mb-4 animated-fade-up">
+      <h5 class="mb-3">Customer: My Bookings</h5>
+      <div class="table-like">
+        <div class="row fw-semibold bg-light"><div class="col-3 cell">Space</div><div class="col-2 cell">City</div><div class="col-2 cell">Vehicle</div><div class="col-2 cell">Start</div><div class="col-1 cell">Price</div><div class="col-2 cell">Status</div></div>
+        <div class="row"><div class="col-3 cell">Baner Covered Slot</div><div class="col-2 cell">Pune</div><div class="col-2 cell">MH12AB1234</div><div class="col-2 cell">12 Feb 2026</div><div class="col-1 cell">2500</div><div class="col-2 cell"><span class="badge badge-soft-success">Active</span></div></div>
+        <div class="row"><div class="col-3 cell">Wakad Open Slot</div><div class="col-2 cell">Pune</div><div class="col-2 cell">MH14XY7654</div><div class="col-2 cell">01 Jan 2026</div><div class="col-1 cell">3200</div><div class="col-2 cell"><span class="badge badge-soft-danger">Closed</span></div></div>
+      </div>
+    </section>
+
+    <section class="data-card p-3 animated-pop delay-1">
+      <h5 class="mb-3">Owner: Incoming Bookings</h5>
+      <div class="table-like">
+        <div class="row fw-semibold bg-light"><div class="col-2 cell">Customer</div><div class="col-3 cell">Space</div><div class="col-2 cell">Vehicle</div><div class="col-2 cell">Date</div><div class="col-1 cell">Price</div><div class="col-2 cell">Status</div></div>
+        <div class="row"><div class="col-2 cell">Rohit S.</div><div class="col-3 cell">Baner Covered Slot</div><div class="col-2 cell">MH12AB1234</div><div class="col-2 cell">12 Feb 2026</div><div class="col-1 cell">2500</div><div class="col-2 cell"><span class="badge badge-soft-success">Active</span></div></div>
+        <div class="row"><div class="col-2 cell">Nisha P.</div><div class="col-3 cell">Wakad Open Slot</div><div class="col-2 cell">MH14XY7654</div><div class="col-2 cell">10 Feb 2026</div><div class="col-1 cell">3200</div><div class="col-2 cell"><span class="badge badge-soft-primary">Pending</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer py-4 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <div>Booking flow templates</div>
+      <a href="parking-space-details.html">Book from Detail Page</a>
+    </div>
+  </footer>
+</body>
+</html>

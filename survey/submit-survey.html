@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Survey Response</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .survey-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .question-card {
+            background: white;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .progress {
+            height: 8px;
+            margin-bottom: 30px;
+            border-radius: 4px;
+        }
+        .survey-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .survey-header i {
+            font-size: 48px;
+            color: #0d6efd;
+            margin-bottom: 16px;
+        }
+        .option-list {
+            margin-top: 16px;
+        }
+        .form-check {
+            padding: 12px 32px;
+            margin-bottom: 8px;
+            border: 1px solid #e9ecef;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .form-check:hover {
+            background-color: #f8f9fa;
+            cursor: pointer;
+        }
+        .form-check-input:checked ~ .form-check-label {
+            color: #0d6efd;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    <div class="survey-container">
+        <div class="survey-header">
+            <i class="bi bi-clipboard-data"></i>
+            <h1 id="surveyTitle" class="mb-2">Loading Survey...</h1>
+            <p id="surveyDescription" class="text-muted">Please wait while we load the survey questions.</p>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+
+        <form id="surveyForm" action="thank-you.html" method="POST">
+            <div id="questionsContainer">
+                <!-- Questions will be dynamically inserted here -->
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary" onclick="history.back()">
+                    <i class="bi bi-arrow-left me-2"></i>Back
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    Submit Response<i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Sample data structure (replace with actual API call)
+        const surveyData = {
+            surveyId: 1,
+            surveyTitle: "Course Feedback",
+            surveyDescription: "Course Feedback Questions",
+            questions: [
+                {
+                    questionId: 1,
+                    questionText: "Was Practical Scenario Covered",
+                    displayOrder: 1,
+                    options: [
+                        { optionId: 1, optionText: "Very effective", displayOrder: 1 },
+                        { optionId: 2, optionText: "Somewhat effective", displayOrder: 2 },
+                        { optionId: 3, optionText: "Need More Scenarios", displayOrder: 3 },
+                        { optionId: 4, optionText: "Not effective", displayOrder: 4 }
+                    ]
+                },
+                {
+                    questionId: 2,
+                    questionText: "How would you rate the course content?",
+                    displayOrder: 2,
+                    options: [
+                        { optionId: 5, optionText: "Excellent", displayOrder: 1 },
+                        { optionId: 6, optionText: "Good", displayOrder: 2 },
+                        { optionId: 7, optionText: "Average", displayOrder: 3 },
+                        { optionId: 8, optionText: "Poor", displayOrder: 4 }
+                    ]
+                }
+            ]
+        };
+
+        // Initialize survey
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set survey details
+            document.getElementById('surveyTitle').textContent = surveyData.surveyTitle;
+            document.getElementById('surveyDescription').textContent = surveyData.surveyDescription;
+
+            // Sort questions by display order
+            const sortedQuestions = surveyData.questions.sort((a, b) => a.displayOrder - b.displayOrder);
+
+            // Generate questions
+            const questionsContainer = document.getElementById('questionsContainer');
+            sortedQuestions.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                
+                // Sort options by display order
+                const sortedOptions = question.options.sort((a, b) => a.displayOrder - b.displayOrder);
+                
+                questionCard.innerHTML = `
+                    <h5 class="mb-3">${index + 1}. ${question.questionText}</h5>
+                    <div class="option-list">
+                        ${sortedOptions.map(option => `
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" 
+                                    name="question_${question.questionId}" 
+                                    id="option_${option.optionId}" 
+                                    value="${option.optionId}"
+                                    required>
+                                <label class="form-check-label w-100" for="option_${option.optionId}">
+                                    ${option.optionText}
+                                </label>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                questionsContainer.appendChild(questionCard);
+            });
+
+            // Update progress bar as questions are answered
+            const radioInputs = document.querySelectorAll('input[type="radio"]');
+            const progressBar = document.querySelector('.progress-bar');
+            const totalQuestions = sortedQuestions.length;
+
+            function updateProgress() {
+                const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+                const progress = (answeredQuestions / totalQuestions) * 100;
+                progressBar.style.width = `${progress}%`;
+                progressBar.setAttribute('aria-valuenow', progress);
+            }
+
+            radioInputs.forEach(input => {
+                input.addEventListener('change', updateProgress);
+            });
+
+            // Handle form submission
+            document.getElementById('surveyForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(this);
+                const responses = {};
+                
+                for (let [key, value] of formData.entries()) {
+                    responses[key] = value;
+                }
+                
+                console.log('Survey responses:', responses);
+                // Here you would typically send the responses to your backend
+                
+                window.location.href = 'thank-you.html';
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

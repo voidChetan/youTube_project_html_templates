@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Management - Complete System</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome 4.7 -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary-color: #764ba2;
+            --accent-color: #f093fb;
+            --success-color: #48bb78;
+            --danger-color: #f56565;
+            --warning-color: #ed8936;
+            --info-color: #4299e1;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --text-muted: #a0aec0;
+            --bg-light: #f7fafc;
+            --bg-white: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            animation: slideInDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            animation: slideInUp 0.8s ease-out 0.2s both;
+        }
+
+        .stats-container {
+            margin-top: 1.5rem;
+            animation: fadeIn 1s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 1rem;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            opacity: 0.8;
+        }
+
+        /* Tab Navigation */
+        .nav-tabs {
+            border: none;
+            margin-bottom: 2rem;
+            background: var(--bg-white);
+            border-radius: 15px;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            color: var(--text-light);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            margin: 0 0.25rem;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-tabs .nav-link.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Card Styles */
+        .main-card {
+            background: var(--bg-white);
+            border-radius: 15px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease-out 0.6s both;
+            min-height: 600px;
+        }
+
+        .main-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 15px 15px 0 0;
+        }
+
+        .card-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-light);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title i {
+            color: var(--primary-color);
+        }
+
+        .card-subtitle {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+            height: calc(100% - 80px);
+            overflow-y: auto;
+        }
+
+        /* List Item Styles */
+        .list-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .list-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-subtitle {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .item-details {
+            margin-bottom: 1rem;
+        }
+
+        .detail-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .detail-icon {
+            width: 16px;
+            margin-right: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .detail-label {
+            font-weight: 500;
+            color: var(--text-light);
+            min-width: 100px;
+        }
+
+        .detail-value {
+            color: var(--text-dark);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-view {
+            background: linear-gradient(135deg, var(--info-color), #3182ce);
+            color: white;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, var(--warning-color), #dd6b20);
+            color: white;
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, var(--danger-color), #e53e3e);
+            color: white;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            color: white;
+        }
+
+        /* Status Badges */
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-active {
+            background: rgba(72, 187, 120, 0.1);
+            color: var(--success-color);
+        }
+
+        .status-completed {
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--primary-color);
+        }
+
+        .status-planning {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-scheduled {
+            background: rgba(66, 153, 225, 0.1);
+            color: var(--info-color);
+        }
+
+        .status-in-progress {
+            background: rgba(237, 137, 54, 0.1);
+            color: var(--warning-color);
+        }
+
+        .status-cancelled {
+            background: rgba(245, 101, 101, 0.1);
+            color: var(--danger-color);
+        }
+
+        /* Form Styles */
+        .form-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control, .form-select {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            background: var(--bg-white);
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .form-control:hover, .form-select:hover {
+            border-color: var(--primary-dark);
+        }
+
+        .input-group-text {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-right: none;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .input-group .form-control {
+            border-left: none;
+        }
+
+        .input-group:focus-within .input-group-text {
+            border-color: var(--primary-color);
+            background: rgba(102, 126, 234, 0.05);
+            color: var(--primary-color);
+        }
+
+        .required {
+            color: var(--danger-color);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Search Box */
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            outline: none;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            z-index: 2;
+        }
+
+        /* Animations */
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Item Animation Delays */
+        .list-item:nth-child(1) { animation-delay: 0.1s; }
+        .list-item:nth-child(2) { animation-delay: 0.2s; }
+        .list-item:nth-child(3) { animation-delay: 0.3s; }
+        .list-item:nth-child(4) { animation-delay: 0.4s; }
+        .list-item:nth-child(5) { animation-delay: 0.5s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-card {
+                margin: 0 1rem;
+            }
+            
+            .card-body {
+                padding: 1rem;
+            }
+
+            .nav-tabs .nav-link {
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        /* Amount Display */
+        .amount-display {
+            font-weight: 600;
+            color: var(--success-color);
+            font-size: 1.1rem;
+        }
+
+        /* Payment Mode Badge */
+        .payment-mode {
+            background: rgba(66, 153, 225, 0.1);
+            color: var(--info-color);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <div class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1><i class="fa fa-briefcase"></i> Project Management System</h1>
+                        <p>Comprehensive project management with teams, meetings, payments, and change tracking</p>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stats-container">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">8</span>
+                                        <span class="stat-label">Active Projects</span>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="stat-item">
+                                        <span class="stat-number">24</span>
+                                        <span class="stat-label">Team Members</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs" id="projectTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects" type="button" role="tab">
+                    <i class="fa fa-folder-open"></i> Client Projects
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="employees-tab" data-bs-toggle="tab" data-bs-target="#employees" type="button" role="tab">
+                    <i class="fa fa-users"></i> Project Employees
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="meetings-tab" data-bs-toggle="tab" data-bs-target="#meetings" type="button" role="tab">
+                    <i class="fa fa-calendar"></i> Project Meetings
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="payments-tab" data-bs-toggle="tab" data-bs-target="#payments" type="button" role="tab">
+                    <i class="fa fa-credit-card"></i> Project Payments
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="changes-tab" data-bs-toggle="tab" data-bs-target="#changes" type="button" role="tab">
+                    <i class="fa fa-edit"></i> Project Changes
+                </button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content" id="projectTabContent">
+            
+            <!-- Client Projects Tab -->
+            <div class="tab-pane fade show active" id="projects" role="tabpanel">
+                <div class="row">
+                    <!-- Project List Section (col-7) -->
+                    <div class="col-lg-7">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-list"></i>
+                                    Project Directory
+                                </h3>
+                                <p class="card-subtitle">Browse and manage your client projects</p>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Box -->
+                                <div class="search-box">
+                                    <i class="fa fa-search search-icon"></i>
+                                    <input type="text" class="search-input" placeholder="Search projects...">
+                                </div>
+
+                                <!-- Project Items -->
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">E-Commerce Platform</div>
+                                            <div class="item-subtitle">TechCorp Solutions</div>
+                                        </div>
+                                        <span class="status-badge status-active">Active</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Duration:</span>
+                                            <span class="detail-value">Jan 15, 2025 - Jun 30, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Project Lead:</span>
+                                            <span class="detail-value">John Smith (ID: 1185)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Team Size:</span>
+                                            <span class="detail-value">8 Members</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-dollar detail-icon"></i>
+                                            <span class="detail-label">Budget:</span>
+                                            <span class="detail-value">$125,000</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-phone detail-icon"></i>
+                                            <span class="detail-label">Contact:</span>
+                                            <span class="detail-value">Sarah Johnson - +1 (555) 123-4567</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Mobile Banking App</div>
+                                            <div class="item-subtitle">FinanceFirst Bank</div>
+                                        </div>
+                                        <span class="status-badge status-completed">Completed</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Duration:</span>
+                                            <span class="detail-value">Sep 1, 2024 - Dec 20, 2024</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Project Lead:</span>
+                                            <span class="detail-value">Michael Brown (ID: 1187)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Team Size:</span>
+                                            <span class="detail-value">12 Members</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-dollar detail-icon"></i>
+                                            <span class="detail-label">Budget:</span>
+                                            <span class="detail-value">$200,000</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-phone detail-icon"></i>
+                                            <span class="detail-label">Contact:</span>
+                                            <span class="detail-value">Robert Davis - +1 (555) 987-6543</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">CRM Dashboard</div>
+                                            <div class="item-subtitle">SalesForce Pro</div>
+                                        </div>
+                                        <span class="status-badge status-planning">Planning</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Duration:</span>
+                                            <span class="detail-value">Mar 1, 2025 - Aug 15, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Project Lead:</span>
+                                            <span class="detail-value">Emily Davis (ID: 1188)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Team Size:</span>
+                                            <span class="detail-value">6 Members</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-dollar detail-icon"></i>
+                                            <span class="detail-label">Budget:</span>
+                                            <span class="detail-value">$95,000</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-phone detail-icon"></i>
+                                            <span class="detail-label">Contact:</span>
+                                            <span class="detail-value">Lisa Wilson - +1 (555) 456-7890</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Form Section (col-5) -->
+                    <div class="col-lg-5">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-plus-circle"></i>
+                                    Add New Project
+                                </h3>
+                                <p class="card-subtitle">Create or update project information</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="projectForm" method="POST" action="#">
+                                    
+                                    <!-- Project Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-info-circle"></i>
+                                            Project Information
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="projectName" class="form-label">Project Name <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-folder"></i></span>
+                                                <input type="text" class="form-control" id="projectName" name="projectName" placeholder="Enter project name" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="startDate" class="form-label">Start Date <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                    <input type="date" class="form-control" id="startDate" name="startDate" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="expectedEndDate" class="form-label">Expected End Date <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-calendar-check-o"></i></span>
+                                                    <input type="date" class="form-control" id="expectedEndDate" name="expectedEndDate" required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="leadByEmpId" class="form-label">Project Lead <span class="required">*</span></label>
+                                                <select class="form-select" id="leadByEmpId" name="leadByEmpId" required>
+                                                    <option value="">Select Project Lead</option>
+                                                    <option value="1185">John Smith (ID: 1185)</option>
+                                                    <option value="1186">Sarah Johnson (ID: 1186)</option>
+                                                    <option value="1187">Michael Brown (ID: 1187)</option>
+                                                    <option value="1188">Emily Davis (ID: 1188)</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="clientId" class="form-label">Client <span class="required">*</span></label>
+                                                <select class="form-select" id="clientId" name="clientId" required>
+                                                    <option value="">Select Client</option>
+                                                    <option value="1001">TechCorp Solutions</option>
+                                                    <option value="1002">FinanceFirst Bank</option>
+                                                    <option value="1003">SalesForce Pro</option>
+                                                    <option value="1004">Digital Innovations</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="totalEmpWorking" class="form-label">Team Size</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-users"></i></span>
+                                                    <input type="number" class="form-control" id="totalEmpWorking" name="totalEmpWorking" placeholder="0" min="0">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="projectCost" class="form-label">Project Cost</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-dollar"></i></span>
+                                                    <input type="number" class="form-control" id="projectCost" name="projectCost" placeholder="0.00" min="0" step="0.01">
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="completedDate" class="form-label">Completed Date</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-check-circle"></i></span>
+                                                <input type="date" class="form-control" id="completedDate" name="completedDate">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Contact Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-phone"></i>
+                                            Contact Information
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="contactPerson" class="form-label">Contact Person <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-user"></i></span>
+                                                <input type="text" class="form-control" id="contactPerson" name="contactPerson" placeholder="Enter contact person name" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="contactPersonContactNo" class="form-label">Contact Number <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-phone"></i></span>
+                                                    <input type="tel" class="form-control" id="contactPersonContactNo" name="contactPersonContactNo" placeholder="+1 (555) 123-4567" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="contactPersonEmailId" class="form-label">Email Address</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-envelope"></i></span>
+                                                    <input type="email" class="form-control" id="contactPersonEmailId" name="contactPersonEmailId" placeholder="contact@company.com">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Project Details Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-file-text"></i>
+                                            Project Details
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="projectDetails" class="form-label">Project Description</label>
+                                            <textarea class="form-control" id="projectDetails" name="projectDetails" rows="4" placeholder="Enter detailed project description..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-save"></i> Save Project
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="fa fa-times"></i> Clear Form
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Employees Tab -->
+            <div class="tab-pane fade" id="employees" role="tabpanel">
+                <div class="row">
+                    <!-- Employee Assignment List Section (col-7) -->
+                    <div class="col-lg-7">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-users"></i>
+                                    Project Assignments
+                                </h3>
+                                <p class="card-subtitle">Manage employee assignments to projects</p>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Box -->
+                                <div class="search-box">
+                                    <i class="fa fa-search search-icon"></i>
+                                    <input type="text" class="search-input" placeholder="Search assignments...">
+                                </div>
+
+                                <!-- Assignment Items -->
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">John Smith</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-id-badge detail-icon"></i>
+                                            <span class="detail-label">Employee ID:</span>
+                                            <span class="detail-value">1185</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Added Date:</span>
+                                            <span class="detail-value">January 15, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-star detail-icon"></i>
+                                            <span class="detail-label">Role:</span>
+                                            <span class="detail-value">Project Lead</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Remove
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Sarah Johnson</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-id-badge detail-icon"></i>
+                                            <span class="detail-label">Employee ID:</span>
+                                            <span class="detail-value">1186</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Added Date:</span>
+                                            <span class="detail-value">January 18, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-star detail-icon"></i>
+                                            <span class="detail-label">Role:</span>
+                                            <span class="detail-value">Frontend Developer</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Remove
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Michael Brown</div>
+                                            <div class="item-subtitle">Mobile Banking App</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-id-badge detail-icon"></i>
+                                            <span class="detail-label">Employee ID:</span>
+                                            <span class="detail-value">1187</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2002</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Added Date:</span>
+                                            <span class="detail-value">September 1, 2024</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-star detail-icon"></i>
+                                            <span class="detail-label">Role:</span>
+                                            <span class="detail-value">Project Lead</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Remove
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Employee Assignment Form Section (col-5) -->
+                    <div class="col-lg-5">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-user-plus"></i>
+                                    Assign Employee
+                                </h3>
+                                <p class="card-subtitle">Add employee to project team</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="employeeAssignmentForm" method="POST" action="#">
+                                    
+                                    <!-- Assignment Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-link"></i>
+                                            Assignment Details
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="employeeId" class="form-label">Employee <span class="required">*</span></label>
+                                            <select class="form-select" id="employeeId" name="employeeId" required>
+                                                <option value="">Select Employee</option>
+                                                <option value="1185">John Smith (ID: 1185) - UI/UX Developer</option>
+                                                <option value="1186">Sarah Johnson (ID: 1186) - Frontend Developer</option>
+                                                <option value="1187">Michael Brown (ID: 1187) - Backend Developer</option>
+                                                <option value="1188">Emily Davis (ID: 1188) - Full Stack Developer</option>
+                                                <option value="1189">David Wilson (ID: 1189) - UI/UX Developer</option>
+                                                <option value="1190">Lisa Anderson (ID: 1190) - Frontend Developer</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="projectId" class="form-label">Project <span class="required">*</span></label>
+                                            <select class="form-select" id="projectId" name="projectId" required>
+                                                <option value="">Select Project</option>
+                                                <option value="2001">E-Commerce Platform - TechCorp Solutions</option>
+                                                <option value="2002">Mobile Banking App - FinanceFirst Bank</option>
+                                                <option value="2003">CRM Dashboard - SalesForce Pro</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="addedDate" class="form-label">Assignment Date <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                <input type="date" class="form-control" id="addedDate" name="addedDate" required>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-save"></i> Assign Employee
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="fa fa-times"></i> Clear Form
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Meetings Tab -->
+            <div class="tab-pane fade" id="meetings" role="tabpanel">
+                <div class="row">
+                    <!-- Meeting List Section (col-7) -->
+                    <div class="col-lg-7">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-calendar"></i>
+                                    Project Meetings
+                                </h3>
+                                <p class="card-subtitle">Schedule and track project meetings</p>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Box -->
+                                <div class="search-box">
+                                    <i class="fa fa-search search-icon"></i>
+                                    <input type="text" class="search-input" placeholder="Search meetings...">
+                                </div>
+
+                                <!-- Meeting Items -->
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Project Kickoff Meeting</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <span class="status-badge status-completed">Completed</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Date:</span>
+                                            <span class="detail-value">January 15, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-clock-o detail-icon"></i>
+                                            <span class="detail-label">Time:</span>
+                                            <span class="detail-value">10:00 AM - 11:30 AM</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Led By:</span>
+                                            <span class="detail-value">John Smith (ID: 1185)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-video-camera detail-icon"></i>
+                                            <span class="detail-label">Medium:</span>
+                                            <span class="detail-value">Zoom</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Attendees:</span>
+                                            <span class="detail-value">Sarah Johnson, Mike Wilson</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Sprint Planning Session</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <span class="status-badge status-scheduled">Scheduled</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Date:</span>
+                                            <span class="detail-value">January 22, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-clock-o detail-icon"></i>
+                                            <span class="detail-label">Time:</span>
+                                            <span class="detail-value">2:00 PM - 4:00 PM</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Led By:</span>
+                                            <span class="detail-value">John Smith (ID: 1185)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-video-camera detail-icon"></i>
+                                            <span class="detail-label">Medium:</span>
+                                            <span class="detail-value">Microsoft Teams</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Attendees:</span>
+                                            <span class="detail-value">Development Team, Client Rep</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Weekly Status Update</div>
+                                            <div class="item-subtitle">Mobile Banking App</div>
+                                        </div>
+                                        <span class="status-badge status-in-progress">In Progress</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Date:</span>
+                                            <span class="detail-value">January 10, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-clock-o detail-icon"></i>
+                                            <span class="detail-label">Time:</span>
+                                            <span class="detail-value">11:00 AM - 12:00 PM</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Led By:</span>
+                                            <span class="detail-value">Michael Brown (ID: 1187)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-video-camera detail-icon"></i>
+                                            <span class="detail-label">Medium:</span>
+                                            <span class="detail-value">Google Meet</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-users detail-icon"></i>
+                                            <span class="detail-label">Attendees:</span>
+                                            <span class="detail-value">Project Team, Stakeholders</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meeting Form Section (col-5) -->
+                    <div class="col-lg-5">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-calendar-plus-o"></i>
+                                    Schedule Meeting
+                                </h3>
+                                <p class="card-subtitle">Create new project meeting</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="meetingForm" method="POST" action="#">
+                                    
+                                    <!-- Meeting Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-info-circle"></i>
+                                            Meeting Details
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="meetingTitle" class="form-label">Meeting Title <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-tag"></i></span>
+                                                <input type="text" class="form-control" id="meetingTitle" name="meetingTitle" placeholder="Enter meeting title" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="projectIdMeeting" class="form-label">Project <span class="required">*</span></label>
+                                            <select class="form-select" id="projectIdMeeting" name="projectId" required>
+                                                <option value="">Select Project</option>
+                                                <option value="2001">E-Commerce Platform</option>
+                                                <option value="2002">Mobile Banking App</option>
+                                                <option value="2003">CRM Dashboard</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="meetingLeadByEmpId" class="form-label">Meeting Lead <span class="required">*</span></label>
+                                            <select class="form-select" id="meetingLeadByEmpId" name="meetingLeadByEmpId" required>
+                                                <option value="">Select Meeting Lead</option>
+                                                <option value="1185">John Smith (ID: 1185)</option>
+                                                <option value="1186">Sarah Johnson (ID: 1186)</option>
+                                                <option value="1187">Michael Brown (ID: 1187)</option>
+                                                <option value="1188">Emily Davis (ID: 1188)</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-12 mb-3">
+                                                <label for="meetingDate" class="form-label">Meeting Date <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                    <input type="date" class="form-control" id="meetingDate" name="meetingDate" required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="startTime" class="form-label">Start Time <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                                                    <input type="time" class="form-control" id="startTime" name="startTime" required>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="endTime" class="form-label">End Time <span class="required">*</span></label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text"><i class="fa fa-clock-o"></i></span>
+                                                    <input type="time" class="form-control" id="endTime" name="endTime" required>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-6 mb-3">
+                                                <label for="meetingMedium" class="form-label">Meeting Medium <span class="required">*</span></label>
+                                                <select class="form-select" id="meetingMedium" name="meetingMedium" required>
+                                                    <option value="">Select Medium</option>
+                                                    <option value="Zoom">Zoom</option>
+                                                    <option value="Microsoft Teams">Microsoft Teams</option>
+                                                    <option value="Google Meet">Google Meet</option>
+                                                    <option value="In-Person">In-Person</option>
+                                                    <option value="Phone Call">Phone Call</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="col-md-6 mb-3">
+                                                <label for="meetingStatus" class="form-label">Status</label>
+                                                <select class="form-select" id="meetingStatus" name="meetingStatus">
+                                                    <option value="Scheduled">Scheduled</option>
+                                                    <option value="In Progress">In Progress</option>
+                                                    <option value="Completed">Completed</option>
+                                                    <option value="Cancelled">Cancelled</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="clientPersonNames" class="form-label">Client Attendees</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-users"></i></span>
+                                                <input type="text" class="form-control" id="clientPersonNames" name="clientPersonNames" placeholder="Enter client attendee names">
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="isRecordingAvailable" name="isRecordingAvailable">
+                                                <label class="form-check-label" for="isRecordingAvailable">
+                                                    Recording Available
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="recordingUrl" class="form-label">Recording URL</label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-link"></i></span>
+                                                <input type="url" class="form-control" id="recordingUrl" name="recordingUrl" placeholder="https://...">
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="meetingNotes" class="form-label">Meeting Notes</label>
+                                            <textarea class="form-control" id="meetingNotes" name="meetingNotes" rows="3" placeholder="Enter meeting notes and agenda..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-save"></i> Schedule Meeting
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="fa fa-times"></i> Clear Form
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Payments Tab -->
+            <div class="tab-pane fade" id="payments" role="tabpanel">
+                <div class="row">
+                    <!-- Payment List Section (col-7) -->
+                    <div class="col-lg-7">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-credit-card"></i>
+                                    Project Payments
+                                </h3>
+                                <p class="card-subtitle">Track and manage project payments</p>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Box -->
+                                <div class="search-box">
+                                    <i class="fa fa-search search-icon"></i>
+                                    <input type="text" class="search-input" placeholder="Search payments...">
+                                </div>
+
+                                <!-- Payment Items -->
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Initial Payment</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <div class="amount-display">$50,000.00</div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Payment Date:</span>
+                                            <span class="detail-value">January 15, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-credit-card detail-icon"></i>
+                                            <span class="detail-label">Payment Mode:</span>
+                                            <span class="detail-value">
+                                                <span class="payment-mode">Bank Transfer</span>
+                                            </span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Narration:</span>
+                                            <span class="detail-value">Initial project payment - 40% of total cost</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Milestone Payment</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <div class="amount-display">$37,500.00</div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Payment Date:</span>
+                                            <span class="detail-value">March 15, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-credit-card detail-icon"></i>
+                                            <span class="detail-label">Payment Mode:</span>
+                                            <span class="detail-value">
+                                                <span class="payment-mode">Wire Transfer</span>
+                                            </span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Narration:</span>
+                                            <span class="detail-value">Milestone 1 completion payment - 30% of total cost</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Final Payment</div>
+                                            <div class="item-subtitle">Mobile Banking App</div>
+                                        </div>
+                                        <div class="amount-display">$60,000.00</div>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Payment Date:</span>
+                                            <span class="detail-value">December 20, 2024</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-credit-card detail-icon"></i>
+                                            <span class="detail-label">Payment Mode:</span>
+                                            <span class="detail-value">
+                                                <span class="payment-mode">Check</span>
+                                            </span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2002</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Narration:</span>
+                                            <span class="detail-value">Final payment upon project completion and delivery</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Form Section (col-5) -->
+                    <div class="col-lg-5">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-plus-circle"></i>
+                                    Add Payment
+                                </h3>
+                                <p class="card-subtitle">Record new project payment</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="paymentForm" method="POST" action="#">
+                                    
+                                    <!-- Payment Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-money"></i>
+                                            Payment Details
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="projectIdPayment" class="form-label">Project <span class="required">*</span></label>
+                                            <select class="form-select" id="projectIdPayment" name="projectId" required>
+                                                <option value="">Select Project</option>
+                                                <option value="2001">E-Commerce Platform - TechCorp Solutions</option>
+                                                <option value="2002">Mobile Banking App - FinanceFirst Bank</option>
+                                                <option value="2003">CRM Dashboard - SalesForce Pro</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="paymentDate" class="form-label">Payment Date <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                <input type="date" class="form-control" id="paymentDate" name="paymentDate" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="amount" class="form-label">Amount <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-dollar"></i></span>
+                                                <input type="number" class="form-control" id="amount" name="amount" placeholder="0.00" min="0" step="0.01" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="paymentMode" class="form-label">Payment Mode <span class="required">*</span></label>
+                                            <select class="form-select" id="paymentMode" name="paymentMode" required>
+                                                <option value="">Select Payment Mode</option>
+                                                <option value="Bank Transfer">Bank Transfer</option>
+                                                <option value="Wire Transfer">Wire Transfer</option>
+                                                <option value="Check">Check</option>
+                                                <option value="Cash">Cash</option>
+                                                <option value="Credit Card">Credit Card</option>
+                                                <option value="Online Payment">Online Payment</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="naration" class="form-label">Narration</label>
+                                            <textarea class="form-control" id="naration" name="naration" rows="3" placeholder="Enter payment description or notes..."></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-save"></i> Record Payment
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="fa fa-times"></i> Clear Form
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project Changes Tab -->
+            <div class="tab-pane fade" id="changes" role="tabpanel">
+                <div class="row">
+                    <!-- Changes List Section (col-7) -->
+                    <div class="col-lg-7">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-edit"></i>
+                                    Project Changes
+                                </h3>
+                                <p class="card-subtitle">Track project modifications and approvals</p>
+                            </div>
+                            <div class="card-body">
+                                <!-- Search Box -->
+                                <div class="search-box">
+                                    <i class="fa fa-search search-icon"></i>
+                                    <input type="text" class="search-input" placeholder="Search changes...">
+                                </div>
+
+                                <!-- Change Items -->
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">UI Design Revision</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <span class="status-badge status-completed">Approved</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Change Date:</span>
+                                            <span class="detail-value">January 20, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Approved By:</span>
+                                            <span class="detail-value">John Smith (ID: 1185)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Details:</span>
+                                            <span class="detail-value">Updated homepage layout based on client feedback. Changed color scheme and navigation structure.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Database Schema Update</div>
+                                            <div class="item-subtitle">E-Commerce Platform</div>
+                                        </div>
+                                        <span class="status-badge status-planning">Pending</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Change Date:</span>
+                                            <span class="detail-value">January 22, 2025</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Approved By:</span>
+                                            <span class="detail-value">Pending Approval</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2001</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Details:</span>
+                                            <span class="detail-value">Add new tables for inventory management and product variants. Requires database migration.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="list-item">
+                                    <div class="item-header">
+                                        <div>
+                                            <div class="item-title">Security Enhancement</div>
+                                            <div class="item-subtitle">Mobile Banking App</div>
+                                        </div>
+                                        <span class="status-badge status-completed">Approved</span>
+                                    </div>
+                                    
+                                    <div class="item-details">
+                                        <div class="detail-row">
+                                            <i class="fa fa-calendar detail-icon"></i>
+                                            <span class="detail-label">Change Date:</span>
+                                            <span class="detail-value">November 15, 2024</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-user detail-icon"></i>
+                                            <span class="detail-label">Approved By:</span>
+                                            <span class="detail-value">Michael Brown (ID: 1187)</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-folder detail-icon"></i>
+                                            <span class="detail-label">Project ID:</span>
+                                            <span class="detail-value">2002</span>
+                                        </div>
+                                        <div class="detail-row">
+                                            <i class="fa fa-file-text detail-icon"></i>
+                                            <span class="detail-label">Details:</span>
+                                            <span class="detail-value">Implemented two-factor authentication and biometric login for enhanced security compliance.</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="item-actions">
+                                        <a href="#" class="btn-action btn-view">
+                                            <i class="fa fa-eye"></i>
+                                            View
+                                        </a>
+                                        <a href="#" class="btn-action btn-edit">
+                                            <i class="fa fa-edit"></i>
+                                            Edit
+                                        </a>
+                                        <a href="#" class="btn-action btn-delete">
+                                            <i class="fa fa-trash"></i>
+                                            Delete
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Changes Form Section (col-5) -->
+                    <div class="col-lg-5">
+                        <div class="main-card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i class="fa fa-plus-circle"></i>
+                                    Record Change
+                                </h3>
+                                <p class="card-subtitle">Document project modifications</p>
+                            </div>
+                            <div class="card-body">
+                                <form id="changeForm" method="POST" action="#">
+                                    
+                                    <!-- Change Information Section -->
+                                    <div class="form-section">
+                                        <h4 class="section-title">
+                                            <i class="fa fa-edit"></i>
+                                            Change Details
+                                        </h4>
+                                        
+                                        <div class="mb-3">
+                                            <label for="projectIdChange" class="form-label">Project <span class="required">*</span></label>
+                                            <select class="form-select" id="projectIdChange" name="projectId" required>
+                                                <option value="">Select Project</option>
+                                                <option value="2001">E-Commerce Platform - TechCorp Solutions</option>
+                                                <option value="2002">Mobile Banking App - FinanceFirst Bank</option>
+                                                <option value="2003">CRM Dashboard - SalesForce Pro</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="changeDate" class="form-label">Change Date <span class="required">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fa fa-calendar"></i></span>
+                                                <input type="date" class="form-control" id="changeDate" name="changeDate" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="approvedByEmpId" class="form-label">Approved By <span class="required">*</span></label>
+                                            <select class="form-select" id="approvedByEmpId" name="approvedByEmpId" required>
+                                                <option value="">Select Approver</option>
+                                                <option value="1185">John Smith (ID: 1185) - Project Lead</option>
+                                                <option value="1186">Sarah Johnson (ID: 1186) - Senior Developer</option>
+                                                <option value="1187">Michael Brown (ID: 1187) - Team Lead</option>
+                                                <option value="1188">Emily Davis (ID: 1188) - Senior Developer</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="changeDetails" class="form-label">Change Details <span class="required">*</span></label>
+                                            <textarea class="form-control" id="changeDetails" name="changeDetails" rows="5" placeholder="Describe the changes made to the project..." required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <!-- Form Actions -->
+                                    <div class="d-grid gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fa fa-save"></i> Record Change
+                                        </button>
+                                        <button type="button" class="btn btn-secondary">
+                                            <i class="fa fa-times"></i> Clear Form
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmpPortal - Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="main.css">
+</head>
+
+<body>
+    <div class="wrapper">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="active">
+            <div class="sidebar-header">
+                <div class="app-logo">
+                    <i class="bi bi-buildings"></i>
+                    <span>EmpPortal</span>
+                </div>
+                <button type="button" id="sidebarCollapseBtn" class="d-lg-none">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user-info">
+                <div class="user-image">
+                    <img id="userImage"
+                        src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                        alt="User Avatar" class="rounded-circle">
+                </div>
+                <div class="user-details">
+                    <h6 id="userName">John Doe</h6>
+                    <span id="userRole">Employee</span>
+                </div>
+            </div>
+
+            <ul class="list-unstyled components">
+                <li class="active">
+                    <a href="#"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+                </li>
+                <li>
+                    <a href="#profileSubmenu" data-bs-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                        <i class="bi bi-person-lines-fill me-2"></i> My Profile
+                    </a>
+                    <ul class="collapse list-unstyled" id="profileSubmenu">
+                        <li><a href="#"><i class="bi bi-person me-2"></i> View Profile</a></li>
+                        <li><a href="#"><i class="bi bi-pencil-square me-2"></i> Edit Profile</a></li>
+                        <li><a href="#"><i class="bi bi-file-earmark me-2"></i> Upload Documents</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-calendar-check me-2"></i> Onboarding Tasks</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-file-earmark-text me-2"></i> Documents</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-people me-2"></i> Team</a>
+                </li>
+                <li>
+                    <a href="#"><i class="bi bi-question-circle me-2"></i> Help & Support</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="btn btn-outline-light logout-btn">
+                    <i class="bi bi-box-arrow-right me-2"></i> Logout
+                </a>
+            </div>
+        </nav>
+
+        <!-- Page Content -->
+        <div id="content">
+            <!-- Top Navbar -->
+            <nav class="navbar navbar-expand-lg navbar-light bg-white top-navbar">
+                <div class="container-fluid">
+                    <button type="button" id="sidebarCollapse" class="btn">
+                        <i class="bi bi-list"></i>
+                    </button>
+
+                    <div class="page-title d-none d-sm-block">
+                        <h5 class="mb-0">Dashboard</h5>
+                    </div>
+
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="bi bi-bell position-relative">
+                                    <span
+                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        3
+                                    </span>
+                                </i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end notifications-dropdown">
+                                <div class="notifications-header d-flex justify-content-between align-items-center">
+                                    <h6 class="mb-0">Notifications</h6>
+                                    <a href="#" class="text-muted small">Mark all as read</a>
+                                </div>
+                                <div class="notifications-body">
+                                    <a href="#" class="dropdown-item notification-item unread">
+                                        <div class="notification-icon bg-primary-light">
+                                            <i class="bi bi-file-earmark-text text-primary"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Please complete your profile details</p>
+                                            <small class="text-muted">2 hours ago</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-item notification-item unread">
+                                        <div class="notification-icon bg-success-light">
+                                            <i class="bi bi-calendar-check text-success"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Orientation session scheduled</p>
+                                            <small class="text-muted">Yesterday</small>
+                                        </div>
+                                    </a>
+                                    <a href="#" class="dropdown-item notification-item">
+                                        <div class="notification-icon bg-info-light">
+                                            <i class="bi bi-envelope text-info"></i>
+                                        </div>
+                                        <div class="notification-details">
+                                            <p class="mb-0">Welcome to EmpPortal</p>
+                                            <small class="text-muted">3 days ago</small>
+                                        </div>
+                                    </a>
+                                </div>
+                                <div class="notifications-footer">
+                                    <a href="#" class="text-center d-block">View all notifications</a>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link user-dropdown d-flex align-items-center" href="#" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                <img src="https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
+                                    alt="User" class="rounded-circle me-2">
+                                <span class="d-none d-sm-inline-block">John Doe <i
+                                        class="bi bi-chevron-down small ms-1"></i></span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>Profile</a></li>
+                                <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="login.html"><i
+                                            class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="container-fluid py-4">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card employee-form-card">
+                            <div class="card-header bg-white">
+                                <h5 class="mb-0">Employee Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="employeeForm" class="needs-validation" novalidate>
+                                    <!-- Basic Information -->
+                                    <div class="accordion" id="employeeAccordion">
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                                    data-bs-target="#basicInfo">
+                                                    <i class="bi bi-person-vcard me-2"></i> Basic Information
+                                                </button>
+                                            </h2>
+                                            <div id="basicInfo" class="accordion-collapse collapse show"
+                                                data-bs-parent="#employeeAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Employee Code</label>
+                                                            <input type="text" class="form-control" name="employeeCode"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Full Name</label>
+                                                            <input type="text" class="form-control" name="fullName"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Email</label>
+                                                            <input type="email" class="form-control" name="email"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Mobile</label>
+                                                            <input type="tel" class="form-control" name="mobile"
+                                                                required>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Personal Details -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button"
+                                                    data-bs-toggle="collapse" data-bs-target="#personalDetails">
+                                                    <i class="bi bi-person-lines-fill me-2"></i> Personal Details
+                                                </button>
+                                            </h2>
+                                            <div id="personalDetails" class="accordion-collapse collapse"
+                                                data-bs-parent="#employeeAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Date of Birth</label>
+                                                            <input type="date" class="form-control" name="dob" required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Gender</label>
+                                                            <select class="form-select" name="gender" required>
+                                                                <option value="">Select Gender</option>
+                                                                <option value="Male">Male</option>
+                                                                <option value="Female">Female</option>
+                                                                <option value="Other">Other</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Marital Status</label>
+                                                            <select class="form-select" name="maritalStatus" required>
+                                                                <option value="">Select Status</option>
+                                                                <option value="Single">Single</option>
+                                                                <option value="Married">Married</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6 spouse-field d-none">
+                                                            <label class="form-label">Spouse Name</label>
+                                                            <input type="text" class="form-control" name="spouseName">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Professional Information -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button"
+                                                    data-bs-toggle="collapse" data-bs-target="#professionalInfo">
+                                                    <i class="bi bi-briefcase-fill me-2"></i> Professional Information
+                                                </button>
+                                            </h2>
+                                            <div id="professionalInfo" class="accordion-collapse collapse"
+                                                data-bs-parent="#employeeAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Department</label>
+                                                            <select class="form-select" name="departmentId" required>
+                                                                <option value="">Select Department</option>
+                                                                <option value="1">IT</option>
+                                                                <option value="2">HR</option>
+                                                                <option value="3">Finance</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Designation</label>
+                                                            <select class="form-select" name="designationId" required>
+                                                                <option value="">Select Designation</option>
+                                                                <option value="1">Software Engineer</option>
+                                                                <option value="2">Senior Developer</option>
+                                                                <option value="3">Team Lead</option>
+                                                            </select>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Joining Date</label>
+                                                            <input type="date" class="form-control" name="joiningDate"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Experience Level</label>
+                                                            <div class="form-check">
+                                                                <input class="form-check-input" type="checkbox"
+                                                                    name="isFresher" id="isFresher">
+                                                                <label class="form-check-label" for="isFresher">
+                                                                    Fresher
+                                                                </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Location & Documents -->
+                                        <div class="accordion-item">
+                                            <h2 class="accordion-header">
+                                                <button class="accordion-button collapsed" type="button"
+                                                    data-bs-toggle="collapse" data-bs-target="#locationDocs">
+                                                    <i class="bi bi-geo-alt-fill me-2"></i> Location & Documents
+                                                </button>
+                                            </h2>
+                                            <div id="locationDocs" class="accordion-collapse collapse"
+                                                data-bs-parent="#employeeAccordion">
+                                                <div class="accordion-body">
+                                                    <div class="row g-3">
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">State</label>
+                                                            <input type="text" class="form-control" name="stateName"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">City</label>
+                                                            <input type="text" class="form-control" name="cityName"
+                                                                required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Verification Document</label>
+                                                            <input type="text" class="form-control"
+                                                                name="verificationDocName" required>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <label class="form-label">Document Number</label>
+                                                            <input type="text" class="form-control"
+                                                                name="verificationDocNumber" required>
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <label class="form-label">Profile Overview</label>
+                                                            <textarea class="form-control" name="profileOverview"
+                                                                rows="3"></textarea>
+                                                        </div>
+                                                        <div class="col-12">
+                                                            <label class="form-label">Profile Photo</label>
+                                                            <input type="file" class="form-control" name="profilePhoto"
+                                                                accept="image/*">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-4 text-end">
+                                        <button type="button" class="btn btn-outline-secondary me-2">Cancel</button>
+                                        <button type="submit" class="btn btn-primary">Save Employee</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer mt-auto py-3 bg-light">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span class="text-muted">© 2025 EmpPortal. All rights reserved.</span>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <a href="#" class="text-muted me-3">Privacy Policy</a>
+                            <a href="#" class="text-muted">Terms of Service</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit Project - TechNova</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa fa-rocket"></i> TechNova
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="competitions.html">Competitions</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="winners.html">Past Winners</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                </ul>
+                <div class="d-flex user-profile">
+                    <div class="dropdown">
+                        <button class="btn btn-outline-light dropdown-toggle" type="button" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa fa-user-circle"></i> <span id="username">John Doe</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+                            <li><a class="dropdown-item" href="dashboard.html"><i class="fa fa-tachometer"></i> Dashboard</a></li>
+                            <li><a class="dropdown-item" href="profile.html"><i class="fa fa-user"></i> My Profile</a></li>
+                            <li><a class="dropdown-item" href="my-projects.html"><i class="fa fa-folder-open"></i> My Projects</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fa fa-sign-out"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Submit Project Form -->
+    <div class="container py-2">
+        <nav aria-label="breadcrumb" class="mb-1">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Submit Project</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-transparent">
+                        <h4 class="mb-0">Submit Your Project</h4>
+                    </div>
+                    <div class="card-body">
+                        <form id="projectSubmissionForm">
+                            <div class="mb-4">
+                                <label for="competitionSelect" class="form-label">Select Competition</label>
+                                <select class="form-select" id="competitionSelect" required>
+                                    <option value="" selected disabled>Choose a competition...</option>
+                                    <option value="1">AI Innovation Challenge</option>
+                                    <option value="2">Web Development Hackathon</option>
+                                    <option value="3">IoT Solutions Competition</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="projectTitle" class="form-label">Project Title</label>
+                                <input type="text" class="form-control" id="projectTitle" placeholder="Enter your project title" required>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="projectDescription" class="form-label">Project Description</label>
+                                <textarea class="form-control" id="projectDescription" rows="5" placeholder="Describe your project in detail..." required></textarea>
+                                <div class="form-text">Explain the problem your project solves, your approach, and the technologies used.</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="projectTags" class="form-label">Project Tags</label>
+                                <input type="text" class="form-control" id="projectTags" placeholder="e.g., AI, Machine Learning, Web Development">
+                                <div class="form-text">Separate tags with commas</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Team Members</label>
+                                <div id="teamMembersContainer">
+                                    <div class="team-member-row mb-3">
+                                        <div class="row g-2">
+                                            <div class="col-md-5">
+                                                <input type="text" class="form-control" placeholder="Name" required>
+                                            </div>
+                                            <div class="col-md-5">
+                                                <input type="email" class="form-control" placeholder="Email" required>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <button type="button" class="btn btn-outline-danger w-100 remove-member" disabled>
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="addTeamMember">
+                                    <i class="fa fa-plus-circle"></i> Add Team Member
+                                </button>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="projectRepo" class="form-label">Project Repository URL (Optional)</label>
+                                <input type="url" class="form-control" id="projectRepo" placeholder="e.g., https://github.com/yourusername/project">
+                                <div class="form-text">Link to your GitHub, GitLab, or other repository</div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="demoUrl" class="form-label">Live Demo URL (Optional)</label>
+                                <input type="url" class="form-control" id="demoUrl" placeholder="e.g., https://your-project-demo.com">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Project Files</label>
+                                <div class="card">
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label for="projectZip" class="form-label">Project ZIP File</label>
+                                            <input class="form-control" type="file" id="projectZip" accept=".zip,.rar,.7z" required>
+                                            <div class="form-text">Max file size: 50MB</div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="projectPresentation" class="form-label">Presentation (PDF/PPT)</label>
+                                            <input class="form-control" type="file" id="projectPresentation" accept=".pdf,.ppt,.pptx" required>
+                                            <div class="form-text">Max file size: 20MB</div>
+                                        </div>
+                                        <div class="mb-0">
+                                            <label for="projectImages" class="form-label">Project Images</label>
+                                            <input class="form-control" type="file" id="projectImages" accept="image/*" multiple>
+                                            <div class="form-text">Up to 5 images (PNG, JPG). Max size: 5MB each</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="originalWork" required>
+                                    <label class="form-check-label" for="originalWork">
+                                        I confirm that this is original work and complies with the competition rules
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="d-grid gap-2 d-md-flex">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa fa-upload me-2"></i> Submit Project
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary" id="saveDraftBtn">
+                                    <i class="fa fa-save me-2"></i> Save as Draft
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-header bg-transparent">
+                        <h5 class="mb-0">Submission Guidelines</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item px-0">
+                                <i class="fa fa-check-circle text-success me-2"></i> Ensure your project adheres to the competition requirements
+                            </li>
+                            <li class="list-group-item px-0">
+                                <i class="fa fa-check-circle text-success me-2"></i> Include a detailed description of your project
+                            </li>
+                            <li class="list-group-item px-0">
+                                <i class="fa fa-check-circle text-success me-2"></i> Upload all required project files
+                            </li>
+                            <li class="list-group-item px-0">
+                                <i class="fa fa-check-circle text-success me-2"></i> Provide clear installation/setup instructions
+                            </li>
+                            <li class="list-group-item px-0">
+                                <i class="fa fa-check-circle text-success me-2"></i> List all team members who contributed
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-transparent">
+                        <h5 class="mb-0">Selected Competition</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="competitionInfo" class="d-none">
+                            <h5 id="competitionTitle">AI Innovation Challenge</h5>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-danger me-2">Deadline Soon</span>
+                                <span class="text-muted"><i class="fa fa-calendar me-1"></i> May 30, 2025</span>
+                            </div>
+                            <p class="mb-3">Develop AI solutions that address real-world problems in healthcare, education, or sustainability.</p>
+                            <div class="mb-3">
+                                <h6>Submission Requirements:</h6>
+                                <ul class="list-unstyled ms-3 mb-0">
+                                    <li><i class="fa fa-file-archive-o me-2"></i> Project Files (ZIP)</li>
+                                    <li><i class="fa fa-file-powerpoint-o me-2"></i> Presentation</li>
+                                    <li><i class="fa fa-file-image-o me-2"></i> Screenshots/Images</li>
+                                </ul>
+                            </div>
+                            <a href="competition-details.html" class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-info-circle me-1"></i> View Competition Details
+                            </a>
+                        </div>
+                        <div id="noCompetitionSelected">
+                            <p class="text-muted mb-0">Please select a competition to see details</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="text-white mb-4"><i class="fa fa-rocket"></i> TechNova</h5>
+                    <p class="text-white-50">TechNova is the premier platform for college project competitions, connecting talented students with industry experts and opportunities.</p>
+                    <div class="social-icons">
+                        <a href="#" class="text-white me-3"><i class="fa fa-facebook-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-twitter-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-linkedin-square fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fa fa-instagram fa-lg"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="text-white mb-4">Quick Links</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="index.html" class="text-white-50">Home</a></li>
+                        <li class="mb-2"><a href="competitions.html" class="text-white-50">Competitions</a></li>
+                        <li class="mb-2"><a href="winners.html" class="text-white-50">Winners</a></li>
+                        <li class="mb-2"><a href="about.html" class="text-white-50">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white-50">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h6 class="text-white mb-4">For Participants</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2"><a href="dashboard.html" class="text-white-50">Dashboard</a></li>
+                        <li class="mb-2"><a href="my-projects.html" class="text-white-50">My Projects</a></li>
+                        <li class="mb-2"><a href="submit-project.html" class="text-white-50">Submit Project</a></li>
+                        <li class="mb-2"><a href="faq.html" class="text-white-50">FAQs</a></li>
+                        <li class="mb-2"><a href="rules.html" class="text-white-50">Rules</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h6 class="text-white mb-4">Contact Us</h6>
+                    <ul class="list-unstyled footer-links">
+                        <li class="mb-2 text-white-50"><i class="fa fa-map-marker me-2"></i> 123 University Ave, Silicon Valley, CA 94123</li>
+                        <li class="mb-2"><a href="mailto:info@technova.edu" class="text-white-50"><i class="fa fa-envelope me-2"></i> info@technova.edu</a></li>
+                        <li class="mb-2"><a href="tel:+1234567890" class="text-white-50"><i class="fa fa-phone me-2"></i> (123) 456-7890</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="mt-4 mb-4 border-secondary">
+            <div class="row">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="text-white-50 mb-0">© 2025 TechNova. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="list-inline mb-0">
+                        <li class="list-inline-item"><a href="privacy.html" class="text-white-50">Privacy Policy</a></li>
+                        <li class="list-inline-item ms-3"><a href="terms.html" class="text-white-50">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+   
+</body>
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Take Survey - SurveyMaster</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-light survey-page">
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <!-- Survey Header -->
+        <div class="text-center mb-4">
+          <a href="index.html" class="d-inline-block text-decoration-none mb-4">
+            <div class="d-flex align-items-center justify-content-center">
+              <i class="fas fa-poll-h text-primary me-2 fs-4"></i>
+              <span class="fw-bold fs-4">SurveyMaster</span>
+            </div>
+          </a>
+          <div class="survey-progress mb-4">
+            <div class="progress rounded-pill" style="height: 8px;">
+              <div class="progress-bar" role="progressbar" style="width: 0%;" id="surveyProgressBar"></div>
+            </div>
+            <div class="d-flex justify-content-between mt-2">
+              <small class="text-muted" id="surveyProgressText">Question 0 of 0</small>
+              <small class="text-muted" id="surveyProgressPercentage">0%</small>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Survey Container -->
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-lg-5">
+            <!-- Survey Title and Description -->
+            <div class="text-center mb-5" id="surveyHeader">
+              <h1 class="fw-bold mb-3" id="surveyTitle">Customer Satisfaction Survey</h1>
+              <p class="text-muted" id="surveyDescription">We value your feedback! Please take a few minutes to share your experience with our products and services.</p>
+            </div>
+            
+            <!-- Survey Questions -->
+            <form id="surveyForm">
+              <div id="questionsContainer">
+                <!-- Questions will be loaded dynamically -->
+                <div class="question" data-question-id="1">
+                  <h5 class="fw-bold mb-3">How satisfied are you with our product?</h5>
+                  <div class="mb-4">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="q1" value="Very Satisfied" id="q1_1" required>
+                      <label class="form-check-label" for="q1_1">Very Satisfied</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="q1" value="Satisfied" id="q1_2">
+                      <label class="form-check-label" for="q1_2">Satisfied</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="q1" value="Neutral" id="q1_3">
+                      <label class="form-check-label" for="q1_3">Neutral</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="q1" value="Dissatisfied" id="q1_4">
+                      <label class="form-check-label" for="q1_4">Dissatisfied</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="radio" name="q1" value="Very Dissatisfied" id="q1_5">
+                      <label class="form-check-label" for="q1_5">Very Dissatisfied</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="question" data-question-id="2">
+                  <h5 class="fw-bold mb-3">Which features do you use most? (Select all that apply)</h5>
+                  <div class="mb-4">
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="q2" value="Feature A" id="q2_1">
+                      <label class="form-check-label" for="q2_1">Feature A</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="q2" value="Feature B" id="q2_2">
+                      <label class="form-check-label" for="q2_2">Feature B</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="q2" value="Feature C" id="q2_3">
+                      <label class="form-check-label" for="q2_3">Feature C</label>
+                    </div>
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" name="q2" value="Feature D" id="q2_4">
+                      <label class="form-check-label" for="q2_4">Feature D</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="question" data-question-id="3">
+                  <h5 class="fw-bold mb-3">How likely are you to recommend our product to others?</h5>
+                  <div class="mb-4">
+                    <div class="rating-scale d-flex justify-content-between align-items-center">
+                      <span class="text-muted small">Not likely</span>
+                      <div class="rating-buttons">
+                        <div class="btn-group" role="group">
+                          <input type="radio" class="btn-check" name="q3" value="1" id="q3_1" required>
+                          <label class="btn btn-outline-secondary" for="q3_1">1</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="2" id="q3_2">
+                          <label class="btn btn-outline-secondary" for="q3_2">2</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="3" id="q3_3">
+                          <label class="btn btn-outline-secondary" for="q3_3">3</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="4" id="q3_4">
+                          <label class="btn btn-outline-secondary" for="q3_4">4</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="5" id="q3_5">
+                          <label class="btn btn-outline-secondary" for="q3_5">5</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="6" id="q3_6">
+                          <label class="btn btn-outline-secondary" for="q3_6">6</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="7" id="q3_7">
+                          <label class="btn btn-outline-secondary" for="q3_7">7</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="8" id="q3_8">
+                          <label class="btn btn-outline-secondary" for="q3_8">8</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="9" id="q3_9">
+                          <label class="btn btn-outline-secondary" for="q3_9">9</label>
+                          
+                          <input type="radio" class="btn-check" name="q3" value="10" id="q3_10">
+                          <label class="btn btn-outline-secondary" for="q3_10">10</label>
+                        </div>
+                      </div>
+                      <span class="text-muted small">Very likely</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="question" data-question-id="4">
+                  <h5 class="fw-bold mb-3">Please share any additional feedback or suggestions.</h5>
+                  <div class="mb-4">
+                    <textarea class="form-control" rows="4" name="q4" placeholder="Type your answer here..."></textarea>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Navigation Buttons -->
+              <div class="d-flex justify-content-between mt-5">
+                <button type="button" class="btn btn-outline-secondary" id="prevButton" disabled>
+                  <i class="fas fa-arrow-left me-2"></i> Previous
+                </button>
+                <button type="button" class="btn btn-primary" id="nextButton">
+                  Next <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+                <button type="submit" class="btn btn-success d-none" id="submitButton">
+                  Submit <i class="fas fa-paper-plane ms-2"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Survey Complete (initially hidden) -->
+        <div class="card border-0 shadow-sm d-none" id="surveyComplete">
+          <div class="card-body text-center p-5">
+            <div class="mb-4">
+              <i class="fas fa-check-circle text-success display-1"></i>
+            </div>
+            <h2 class="fw-bold mb-3">Thank You!</h2>
+            <p class="lead mb-4">Your responses have been successfully submitted.</p>
+            <p class="text-muted mb-5">We appreciate your feedback and will use it to improve our products and services.</p>
+            <a href="index.html" class="btn btn-primary">Return to Homepage</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/survey-taker.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Get URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const surveyId = urlParams.get('id');
+      
+      // Get elements
+      const progressBar = document.getElementById('surveyProgressBar');
+      const progressText = document.getElementById('surveyProgressText');
+      const progressPercentage = document.getElementById('surveyProgressPercentage');
+      const prevButton = document.getElementById('prevButton');
+      const nextButton = document.getElementById('nextButton');
+      const submitButton = document.getElementById('submitButton');
+      const surveyForm = document.getElementById('surveyForm');
+      const surveyComplete = document.getElementById('surveyComplete');
+      const questions = document.querySelectorAll('.question');
+      
+      let currentQuestion = 0;
+      const totalQuestions = questions.length;
+      
+      // Initialize the survey
+      function initSurvey() {
+        if (totalQuestions > 0) {
+          showQuestion(0);
+          updateProgress();
+        }
+      }
+      
+      // Show a specific question and hide others
+      function showQuestion(index) {
+        questions.forEach((question, i) => {
+          if (i === index) {
+            question.classList.remove('d-none');
+          } else {
+            question.classList.add('d-none');
+          }
+        });
+        
+        // Update buttons
+        prevButton.disabled = index === 0;
+        if (index === totalQuestions - 1) {
+          nextButton.classList.add('d-none');
+          submitButton.classList.remove('d-none');
+        } else {
+          nextButton.classList.remove('d-none');
+          submitButton.classList.add('d-none');
+        }
+        
+        currentQuestion = index;
+        updateProgress();
+      }
+      
+      // Update progress indicators
+      function updateProgress() {
+        const progress = Math.round(((currentQuestion + 1) / totalQuestions) * 100);
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = `Question ${currentQuestion + 1} of ${totalQuestions}`;
+        progressPercentage.textContent = `${progress}%`;
+      }
+      
+      // Event listeners
+      prevButton.addEventListener('click', function() {
+        if (currentQuestion > 0) {
+          showQuestion(currentQuestion - 1);
+        }
+      });
+      
+      nextButton.addEventListener('click', function() {
+        if (currentQuestion < totalQuestions - 1) {
+          showQuestion(currentQuestion + 1);
+        }
+      });
+      
+      surveyForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Collect form data
+        const formData = new FormData(surveyForm);
+        const responses = {};
+        
+        for (const [name, value] of formData.entries()) {
+          if (!responses[name]) {
+            responses[name] = [];
+          }
+          responses[name].push(value);
+        }
+        
+        // Submit responses
+        submitResponses(surveyId, responses);
+        
+        // Show completion screen
+        document.querySelector('.card:not(#surveyComplete)').classList.add('d-none');
+        surveyComplete.classList.remove('d-none');
+      });
+      
+      // Function to submit responses
+      function submitResponses(surveyId, responses) {
+        console.log('Submitting responses for survey ID:', surveyId);
+        console.log('Responses:', responses);
+        
+        // In a real application, this would send the data to a server
+        // fetch('/api/responses', {
+        //   method: 'POST',
+        //   headers: {
+        //     'Content-Type': 'application/json',
+        //   },
+        //   body: JSON.stringify({
+        //     surveyId,
+        //     responses
+        //   }),
+        // });
+      }
+      
+      // Initialize
+      initSurvey();
+    });
+  </script>
+</body>
+</html>

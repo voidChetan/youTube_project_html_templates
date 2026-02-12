@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - Bus Booking System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="bi bi-bus-front-fill me-2"></i>BusBooking
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="my-bookings.html">
+                            <i class="bi bi-ticket-detailed me-1"></i>My Bookings
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="signup.html">
+                            <i class="bi bi-person-plus me-1"></i>Sign Up
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- My Bookings Section -->
+    <div class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">
+                <i class="bi bi-ticket-detailed me-2"></i>My Bookings
+            </h2>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-primary">
+                    <i class="bi bi-funnel me-1"></i>Filter
+                </button>
+                <select class="form-select" style="width: auto;">
+                    <option value="all">All Bookings</option>
+                    <option value="upcoming">Upcoming</option>
+                    <option value="completed">Completed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Booking Cards -->
+        <div class="row">
+            <!-- Upcoming Booking -->
+            <div class="col-12 mb-4">
+                <div class="card booking-card">
+                    <div class="card-body">
+                        <div class="booking-status upcoming">
+                            <i class="bi bi-clock-history"></i> Upcoming
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h5 class="card-title">Mumbai → Delhi</h5>
+                                <p class="text-muted mb-2">Booking ID: #BK12345</p>
+                                <span class="badge bg-primary">
+                                    <i class="bi bi-calendar-event me-1"></i>15 Apr 2024
+                                </span>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Bus Details</p>
+                                <h6 class="mb-2">Express Travels AC Sleeper</h6>
+                                <p class="mb-0 text-muted">
+                                    <i class="bi bi-person me-1"></i>Seat: L-15, L-16
+                                </p>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Journey Time</p>
+                                <h6 class="mb-2">
+                                    <i class="bi bi-clock me-1"></i>9:00 PM - 8:00 AM
+                                </h6>
+                                <p class="mb-0 text-muted">Duration: 11h</p>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <h5 class="text-primary mb-3">₹1,200</h5>
+                                <div class="btn-group">
+                                    <button class="btn btn-outline-primary">
+                                        <i class="bi bi-download me-1"></i>Download
+                                    </button>
+                                    <button class="btn btn-outline-danger">
+                                        <i class="bi bi-x-circle me-1"></i>Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Completed Booking -->
+            <div class="col-12 mb-4">
+                <div class="card booking-card">
+                    <div class="card-body">
+                        <div class="booking-status completed">
+                            <i class="bi bi-check-circle"></i> Completed
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h5 class="card-title">Delhi → Jaipur</h5>
+                                <p class="text-muted mb-2">Booking ID: #BK12344</p>
+                                <span class="badge bg-secondary">
+                                    <i class="bi bi-calendar-event me-1"></i>10 Apr 2024
+                                </span>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Bus Details</p>
+                                <h6 class="mb-2">Royal Travels AC Seater</h6>
+                                <p class="mb-0 text-muted">
+                                    <i class="bi bi-person me-1"></i>Seat: 23A
+                                </p>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Journey Time</p>
+                                <h6 class="mb-2">
+                                    <i class="bi bi-clock me-1"></i>10:00 AM - 4:00 PM
+                                </h6>
+                                <p class="mb-0 text-muted">Duration: 6h</p>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <h5 class="text-secondary mb-3">₹800</h5>
+                                <button class="btn btn-outline-primary">
+                                    <i class="bi bi-star me-1"></i>Rate Journey
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cancelled Booking -->
+            <div class="col-12 mb-4">
+                <div class="card booking-card">
+                    <div class="card-body">
+                        <div class="booking-status cancelled">
+                            <i class="bi bi-x-circle"></i> Cancelled
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <h5 class="card-title">Bangalore → Chennai</h5>
+                                <p class="text-muted mb-2">Booking ID: #BK12343</p>
+                                <span class="badge bg-danger">
+                                    <i class="bi bi-calendar-event me-1"></i>5 Apr 2024
+                                </span>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Bus Details</p>
+                                <h6 class="mb-2">Green Travels AC Sleeper</h6>
+                                <p class="mb-0 text-muted">
+                                    <i class="bi bi-person me-1"></i>Seat: U-12
+                                </p>
+                            </div>
+                            <div class="col-md-3">
+                                <p class="mb-1 text-muted">Journey Time</p>
+                                <h6 class="mb-2">
+                                    <i class="bi bi-clock me-1"></i>11:00 PM - 6:00 AM
+                                </h6>
+                                <p class="mb-0 text-muted">Duration: 7h</p>
+                            </div>
+                            <div class="col-md-3 text-md-end">
+                                <h5 class="text-danger mb-3">₹900</h5>
+                                <p class="text-muted mb-0">
+                                    <i class="bi bi-info-circle me-1"></i>Refund Processed
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="text-center d-none">
+            <img src="https://img.icons8.com/ios/100/000000/bus-ticket.png" alt="No bookings" class="mb-4">
+            <h3>No Bookings Found</h3>
+            <p class="text-muted">You haven't made any bookings yet.</p>
+            <a href="index.html" class="btn btn-primary">
+                <i class="bi bi-search me-2"></i>Search Buses
+            </a>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
